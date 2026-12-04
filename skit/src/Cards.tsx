@@ -64,6 +64,7 @@ const Title: React.FC = () => {
       <Sfx at={10} name="whoosh3" vol={0.5} />
       <Sfx at={20} name="pop2" vol={0.6} />
       <Sfx at={38} name="boom" vol={0.7} />
+      <Sfx at={138} name="riser" vol={0.45} />
     </AbsoluteFill>
   );
 };
