@@ -125,7 +125,7 @@ export const ITEMS: Item[] = [
       ["Why is the stapler talking to me?!", 16.0, 18.11],
     ],
     nameTag: { t: 0.4, name: "GAEL", role: "Main character · Professional napper", color: "#FFD400" },
-    sfx: [{ t: 2.4, name: "boom", vol: 0.7 }, { t: 4.3, name: "heartbeat", vol: 0.6, dur: 2.3 }],
+    sfx: [{ t: 2.4, name: "boom_soft", vol: 0.7 }, { t: 4.3, name: "heartbeat", vol: 0.6, dur: 2.3 }],
     shakes: [{ t: 2.5, to: 3.1, amp: 14 }, { t: 4.4, to: 6.6, amp: 5 }],
     zooms: [{ t: 2.5, to: 9.1, s: 1.25, ox: 40, oy: 35 }],
     stickers: [
@@ -224,7 +224,7 @@ export const ITEMS: Item[] = [
     ],
     sfx: [{ t: 0.1, name: "buzzer", vol: 0.5 }],
     graph: { t: 5.2, to: 12.6 },
-    stickers: [{ t: 12.3, text: "Grade: F", x: 76, y: 24, rot: 8, color: "#FF3D3D", sfx: "boom", size: 110 }],
+    stickers: [{ t: 12.3, text: "Grade: F", x: 76, y: 24, rot: 8, color: "#FF3D3D", sfx: "boom_soft", size: 110 }],
     zooms: [{ t: 0.1, to: 1.0, s: 1.3, ox: 50, oy: 35 }],
   }),
   c({
@@ -256,7 +256,7 @@ export const ITEMS: Item[] = [
     src: "t2_replay", dur: 3.8, srcIn: 4.9, speed: 0.75, trans: "glitch", section: 2, music: 0.05, replay: true,
     lines: [["…better when it's wet.", 5.4, 7.62]],
     sfx: [{ t: 0, name: "record_rewind", vol: 0.5, dur: 1.2 }],
-    stickers: [{ t: 1.4, text: "Deep.", x: 75, y: 25, rot: -6, color: "#00C2FF", sfx: "boom" }],
+    stickers: [{ t: 1.4, text: "Deep.", x: 75, y: 25, rot: -6, color: "#00C2FF", sfx: "boom_soft" }],
     zooms: [{ t: 0, to: 3.8, s: 1.35, ox: 50, oy: 30 }],
   }),
   c({
@@ -273,7 +273,7 @@ export const ITEMS: Item[] = [
     src: "t3_fer", dur: 8.1, srcIn: 0.3, trans: "whip", section: 3, music: 0.06,
     lines: [["Midterms, group projects, presentations…", 0.6, 4.2], ["I feel like my head is going to explode!", 4.2, 7.43]],
     nameTag: { t: 0.3, name: "FER", role: "Extra · Stressed beyond repair", color: "#FF7A00" },
-    sfx: [{ t: 0.5, name: "heartbeat", vol: 0.5, dur: 5.6 }, { t: 6.6, name: "boom", vol: 0.8 }],
+    sfx: [{ t: 0.5, name: "heartbeat", vol: 0.5, dur: 5.6 }, { t: 6.6, name: "boom_soft", vol: 0.8 }],
     stickers: [
       { t: 1.0, text: "MIDTERMS", x: 75, y: 18, rot: 6, color: "#FF3D7F", sfx: "pop1", dur: 5.6 },
       { t: 2.0, text: "GROUP PROJECTS", x: 77, y: 32, rot: -4, color: "#00C2FF", sfx: "pop1", dur: 4.6 },
@@ -286,7 +286,7 @@ export const ITEMS: Item[] = [
   c({
     src: "t3_replay", dur: 3.6, srcIn: 5.8, speed: 0.7, trans: "glitch", section: 3, music: 0.05, replay: true,
     lines: [["…going to EXPLODE!", 6.01, 7.43]],
-    sfx: [{ t: 0, name: "record_rewind", vol: 0.5, dur: 1.2 }, { t: 1.2, name: "boom", vol: 0.6 }],
+    sfx: [{ t: 0, name: "record_rewind", vol: 0.5, dur: 1.2 }, { t: 1.2, name: "boom_soft", vol: 0.6 }],
     zooms: [{ t: 0, to: 3.6, s: 1.4, ox: 50, oy: 25 }],
     shakes: [{ t: 1.2, to: 2.0, amp: 12 }],
   }),
