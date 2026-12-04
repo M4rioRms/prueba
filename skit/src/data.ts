@@ -395,7 +395,7 @@ export const ITEMS: Item[] = [
   // ───────────────────────── QUIZ + OUTRO ─────────────────────────
   k({ type: "quizIntro", dur: 3.5, trans: "spin", section: 5 }),
   k({ type: "quiz", dur: 8, trans: "slide", section: 5, data: { q: "How many hours of sleep should you aim for?", a: ["2–3 hours", "7–8 hours", "Sleep is for the weak"], ok: 1 } }),
-  k({ type: "quiz", dur: 8, trans: "slide", section: 5, data: { q: "The \"all-sugar, zero-water\"diet is…", a: ["Genius", "A terrible idea", "Gael's favorite"], ok: 1, note: "(C is also true )" } }),
+  k({ type: "quiz", dur: 8, trans: "slide", section: 5, data: { q: "The \"all-sugar, zero-water\" diet is…", a: ["Genius", "A terrible idea", "Gael's favorite"], ok: 1, note: "(C is also true)" } }),
   k({ type: "quiz", dur: 8, trans: "slide", section: 5, data: { q: "Box breathing means…", a: ["4-4-4-4 seconds", "Breathing inside a box", "Holding your breath until finals"], ok: 0 } }),
   c({
     src: "out_a", dur: 15.7, srcIn: 0.3, trans: "zoom", section: 5, music: 0.1,

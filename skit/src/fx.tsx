@@ -15,11 +15,44 @@ import {
 import { loadFont } from "@remotion/fonts";
 import { Trans } from "./data";
 
-for (const w of ["500", "600", "700", "800", "900"]) {
-  loadFont({ family: "InterV", url: staticFile(`fonts/inter-latin-${w}-normal.woff2`), weight: w });
+for (const w of ["600", "700", "800", "900"]) {
+  loadFont({ family: "MontV", url: staticFile(`fonts/montserrat-latin-${w}-normal.woff2`), weight: w });
 }
 
-export const FONT = "InterV, Inter, sans-serif";
+export const FONT = "MontV, Montserrat, sans-serif";
+
+/** Classic editor text: white fill, thick black outline, drop shadow (CapCut / Premiere default look). */
+export const outline = (size: number, color = "white"): React.CSSProperties => ({
+  fontFamily: FONT,
+  fontWeight: 800,
+  fontSize: size,
+  color,
+  WebkitTextStroke: `${Math.max(4, size * 0.11)}px black`,
+  paintOrder: "stroke fill",
+  textShadow: `0 ${Math.max(3, size * 0.05)}px 0 rgba(0,0,0,0.85)`,
+  lineHeight: 1.1,
+});
+
+/** Darkened freeze-frame of a clip (or plain black). */
+export const DimBg: React.FC<{ src?: string; at?: number; dim?: number; blur?: number }> = ({ src, at = 1, dim = 0.4, blur = 6 }) => (
+  <AbsoluteFill style={{ background: "#000" }}>
+    {src ? (
+      <AbsoluteFill style={{ filter: `blur(${blur}px) brightness(${dim})`, transform: "scale(1.06)" }}>
+        <Freeze frame={Math.round(at * 30)}>
+          <OffthreadVideo src={staticFile(`clips/${src}.mp4`)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </Freeze>
+      </AbsoluteFill>
+    ) : null}
+  </AbsoluteFill>
+);
+
+/** Simple pop-in (scale overshoot), like a keyframed text in a phone editor. */
+export const Pop: React.FC<{ at?: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ at = 0, children, style }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({ frame: f - at, fps, config: { damping: 11, stiffness: 200 } });
+  return <div style={{ transform: `scale(${s})`, opacity: f < at ? 0 : 1, ...style }}>{children}</div>;
+};
 
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -112,7 +145,7 @@ export const TransWrap: React.FC<{ len: number; inT: Trans; outT: Trans; childre
       {flash > 0 ? (
         <AbsoluteFill
           style={{
-            background: "radial-gradient(circle at 50% 50%, rgba(255,255,255,1) 0%, rgba(255,236,210,0.9) 45%, rgba(255,200,160,0.6) 100%)",
+            background: "white",
             opacity: flash,
           }}
         />
@@ -121,73 +154,34 @@ export const TransWrap: React.FC<{ len: number; inT: Trans; outT: Trans; childre
   );
 };
 
-const nice = (t: string) => (t === t.toUpperCase() && /[A-Z]{3}/.test(t) ? t.toLowerCase().replace(/(^|\s)\S/g, (m) => m.toUpperCase()) : t);
 
-/** Glass callout chip (replaces the comic stickers). */
-export const Callout: React.FC<{ text: string; x: number; y: number; accent?: string; len: number }> = ({ text, x, y, accent = "#7CC4FF", len }) => {
+/** Meme-style caption text placed on the footage. */
+export const Callout: React.FC<{ text: string; x: number; y: number; accent?: string; len: number }> = ({ text, x, y, len }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const s = spring({ frame: f, fps, config: { damping: 20, stiffness: 140 } });
-  const out = interpolate(f, [len - 8, len], [1, 0], clamp);
-  const o = Math.min(s, out);
+  const s = spring({ frame: f, fps, config: { damping: 11, stiffness: 220 } });
+  const rot = (rnd(text.length) - 0.5) * 8;
   return (
     <div
       style={{
         position: "absolute",
         left: `${x}%`,
         top: `${y}%`,
-        transform: `translate(-50%, -50%) translateY(${(1 - s) * 30}px) scale(${0.92 + 0.08 * s})`,
-        opacity: o,
-        filter: `blur(${(1 - o) * 10}px)`,
-        ...glass(1),
-        borderRadius: 999,
-        padding: "18px 34px 18px 26px",
-        display: "flex",
-        alignItems: "center",
-        gap: 16,
+        transform: `translate(-50%, -50%) scale(${s}) rotate(${rot}deg)`,
+        opacity: f > len - 3 ? 0 : 1,
         whiteSpace: "nowrap",
+        ...outline(64),
       }}
     >
-      <div style={{ width: 16, height: 16, borderRadius: 8, background: accent, boxShadow: `0 0 18px ${accent}` }} />
-      <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 44, color: "white", letterSpacing: -0.5 }}>{nice(text)}</div>
+      {text}
     </div>
   );
 };
 
-/** Pill label (replay / blooper / freeze-frame). */
-export const Pill: React.FC<{ children: React.ReactNode; accent?: string; size?: number; style?: React.CSSProperties; dot?: boolean }> = ({
-  children,
-  accent = "#FF5A5A",
-  size = 40,
-  style,
-  dot = true,
-}) => {
-  const f = useCurrentFrame();
-  const s = spring({ frame: f, fps: 30, config: { damping: 20 } });
-  return (
-    <div
-      style={{
-        ...glass(1),
-        borderRadius: 999,
-        padding: "16px 32px",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 16,
-        fontFamily: FONT,
-        fontWeight: 800,
-        fontSize: size,
-        color: "white",
-        letterSpacing: -0.5,
-        opacity: s,
-        transform: `translateY(${(1 - s) * -20}px)`,
-        ...style,
-      }}
-    >
-      {dot ? <div style={{ width: size * 0.4, height: size * 0.4, borderRadius: 99, background: accent, boxShadow: `0 0 16px ${accent}` }} /> : null}
-      {children}
-    </div>
-  );
-};
+/** Small corner label (replay / blooper / freeze-frame). */
+export const Pill: React.FC<{ children: React.ReactNode; accent?: string; size?: number; style?: React.CSSProperties; dot?: boolean }> = ({ children, accent = "#FF3B3B", size = 44, style }) => (
+  <div style={{ ...outline(size, accent === "#FF3B3B" ? "white" : "white"), ...style }}>{children}</div>
+);
 
 /** Blurred moving video background with soft color orbs (glassmorphism backdrop). */
 export const GlassBg: React.FC<{ src?: string; at?: number; tint?: string; tint2?: string }> = ({ src, at = 1, tint = "#5B7CFF", tint2 = "#FF5FA2" }) => {
