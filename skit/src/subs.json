@@ -1,0 +1,2949 @@
+{
+"intro": [
+{
+"text": "University's tough: deadlines,",
+"from": 0.27,
+"to": 4.11,
+"words": [
+[
+"University's",
+0.32,
+1.6
+],
+[
+"tough:",
+1.6,
+2.88
+],
+[
+"deadlines,",
+2.88,
+3.84
+]
+]
+},
+{
+"text": "late nights,",
+"from": 4.11,
+"to": 5.19,
+"words": [
+[
+"late",
+4.16,
+4.56
+],
+[
+"nights,",
+4.56,
+5.07
+]
+]
+},
+{
+"text": "and weird cafeteria food\u2026",
+"from": 6.35,
+"to": 8.71,
+"words": [
+[
+"and",
+6.4,
+6.72
+],
+[
+"weird",
+6.72,
+7.36
+],
+[
+"cafeteria",
+7.36,
+8.08
+],
+[
+"food\u2026",
+8.08,
+8.59
+]
+]
+},
+{
+"text": "and somehow you're supposed",
+"from": 9.31,
+"to": 12.51,
+"words": [
+[
+"and",
+9.36,
+9.71
+],
+[
+"somehow",
+9.84,
+10.67
+],
+[
+"you're",
+10.67,
+11.28
+],
+[
+"supposed",
+11.28,
+12.19
+]
+]
+},
+{
+"text": "to stay healthy.",
+"from": 12.51,
+"to": 14.35,
+"words": [
+[
+"to",
+12.56,
+12.8
+],
+[
+"stay",
+12.8,
+13.28
+],
+[
+"healthy.",
+13.28,
+14.4
+]
+]
+},
+{
+"text": "Welcome to Ned's Declassified: Health!",
+"from": 14.35,
+"to": 18.87,
+"words": [
+[
+"Welcome",
+14.4,
+15.28
+],
+[
+"to",
+15.28,
+15.52
+],
+[
+"Ned's",
+15.52,
+16.0
+],
+[
+"Declassified:",
+16.0,
+17.12
+],
+[
+"Health!",
+17.12,
+18.75
+]
+]
+}
+],
+"t1_wake_a": [
+{
+"text": "Gael! Wake up!",
+"from": 2.75,
+"to": 4.75,
+"words": [
+[
+"Gael!",
+2.8,
+3.6
+],
+[
+"Wake",
+3.6,
+3.92
+],
+[
+"up!",
+3.92,
+4.43
+]
+]
+},
+{
+"text": "The professor is asking",
+"from": 4.75,
+"to": 5.95,
+"words": [
+[
+"The",
+4.8,
+4.96
+],
+[
+"professor",
+4.96,
+5.52
+],
+[
+"is",
+5.52,
+5.68
+],
+[
+"asking",
+5.68,
+6.0
+]
+]
+},
+{
+"text": "a question!",
+"from": 5.95,
+"to": 6.87,
+"words": [
+[
+"a",
+6.0,
+6.16
+],
+[
+"question!",
+6.16,
+6.75
+]
+]
+}
+],
+"t1_wake_b": [
+{
+"text": "I can see through time!",
+"from": 2.51,
+"to": 3.79,
+"words": [
+[
+"I",
+2.56,
+2.72
+],
+[
+"can",
+2.72,
+2.96
+],
+[
+"see",
+2.96,
+3.12
+],
+[
+"through",
+3.12,
+3.44
+],
+[
+"time!",
+3.44,
+3.84
+]
+]
+},
+{
+"text": "My heart is beating",
+"from": 3.79,
+"to": 4.73,
+"words": [
+[
+"My",
+3.84,
+4.0
+],
+[
+"heart",
+4.0,
+4.24
+],
+[
+"is",
+4.24,
+4.4
+],
+[
+"beating",
+4.4,
+4.78
+]
+]
+},
+{
+"text": "in Morse code!",
+"from": 4.73,
+"to": 5.87,
+"words": [
+[
+"in",
+4.78,
+5.16
+],
+[
+"Morse",
+5.16,
+5.54
+],
+[
+"code!",
+5.54,
+5.92
+]
+]
+},
+{
+"text": "Why is the",
+"from": 5.87,
+"to": 7.23,
+"words": [
+[
+"Why",
+5.92,
+6.08
+],
+[
+"is",
+6.08,
+6.32
+],
+[
+"the",
+6.32,
+6.67
+]
+]
+},
+{
+"text": "stapler talking to me?!",
+"from": 7.23,
+"to": 9.11,
+"words": [
+[
+"stapler",
+7.28,
+7.92
+],
+[
+"talking",
+7.92,
+8.32
+],
+[
+"to",
+8.32,
+8.48
+],
+[
+"me?!",
+8.48,
+8.99
+]
+]
+}
+],
+"t1_replay": [
+{
+"text": "I can see through time!",
+"from": 0.19,
+"to": 1.87,
+"words": [
+[
+"I",
+0.24,
+0.4
+],
+[
+"can",
+0.4,
+0.64
+],
+[
+"see",
+0.64,
+0.88
+],
+[
+"through",
+0.88,
+1.23
+],
+[
+"time!",
+1.36,
+1.92
+]
+]
+},
+{
+"text": "My heart is beating",
+"from": 1.87,
+"to": 3.31,
+"words": [
+[
+"My",
+1.92,
+2.16
+],
+[
+"heart",
+2.16,
+2.48
+],
+[
+"is",
+2.48,
+2.8
+],
+[
+"beating",
+2.8,
+3.36
+]
+]
+},
+{
+"text": "in Morse code!",
+"from": 3.31,
+"to": 4.835,
+"words": [
+[
+"in",
+3.36,
+3.6
+],
+[
+"Morse",
+3.6,
+4.0
+],
+[
+"code!",
+4.0,
+4.715
+]
+]
+}
+],
+"t1_alex": [
+{
+"text": "Classic Gael.",
+"from": 0.27,
+"to": 1.39,
+"words": [
+[
+"Classic",
+0.32,
+0.88
+],
+[
+"Gael.",
+0.88,
+1.44
+]
+]
+},
+{
+"text": "Pulling an all-nighter",
+"from": 1.39,
+"to": 3.197,
+"words": [
+[
+"Pulling",
+1.44,
+2.0
+],
+[
+"an",
+2.0,
+2.623
+],
+[
+"all-nighter",
+2.623,
+3.247
+]
+]
+},
+{
+"text": "feels productive\u2026",
+"from": 3.197,
+"to": 4.99,
+"words": [
+[
+"feels",
+3.247,
+3.87
+],
+[
+"productive\u2026",
+4.16,
+4.99
+]
+]
+},
+{
+"text": "\u2026until",
+"from": 4.99,
+"to": 5.56,
+"words": [
+[
+"\u2026until",
+5.04,
+5.44
+]
+]
+},
+{
+"text": "your brain crashes like",
+"from": 6.03,
+"to": 7.55,
+"words": [
+[
+"your",
+6.08,
+6.32
+],
+[
+"brain",
+6.32,
+6.64
+],
+[
+"crashes",
+6.64,
+7.28
+],
+[
+"like",
+7.28,
+7.6
+]
+]
+},
+{
+"text": "an old laptop.",
+"from": 7.55,
+"to": 9.71,
+"words": [
+[
+"an",
+7.6,
+7.95
+],
+[
+"old",
+8.08,
+8.48
+],
+[
+"laptop.",
+8.48,
+9.63
+]
+]
+},
+{
+"text": "Sleep isn't laziness\u2014",
+"from": 9.71,
+"to": 12.11,
+"words": [
+[
+"Sleep",
+9.76,
+10.24
+],
+[
+"isn't",
+10.24,
+10.59
+],
+[
+"laziness\u2014",
+10.72,
+12.16
+]
+]
+},
+{
+"text": "it's how your brain",
+"from": 12.11,
+"to": 13.87,
+"words": [
+[
+"it's",
+12.16,
+12.8
+],
+[
+"how",
+12.8,
+13.15
+],
+[
+"your",
+13.2,
+13.36
+],
+[
+"brain",
+13.36,
+13.92
+]
+]
+},
+{
+"text": "saves your progress.",
+"from": 13.87,
+"to": 15.51,
+"words": [
+[
+"saves",
+13.92,
+14.48
+],
+[
+"your",
+14.48,
+14.72
+],
+[
+"progress.",
+14.72,
+15.39
+]
+]
+}
+],
+"t1_nicole": [
+{
+"text": "I",
+"from": 3.47,
+"to": 4.19,
+"words": [
+[
+"I",
+3.52,
+3.87
+]
+]
+},
+{
+"text": "slept\u2026 two hours\u2026",
+"from": 4.19,
+"to": 5.07,
+"words": [
+[
+"slept\u2026",
+4.24,
+4.56
+],
+[
+"two",
+4.56,
+4.72
+],
+[
+"hours\u2026",
+4.72,
+5.12
+]
+]
+},
+{
+"text": "\u2026and I forgot my",
+"from": 5.07,
+"to": 6.11,
+"words": [
+[
+"\u2026and",
+5.12,
+5.36
+],
+[
+"I",
+5.36,
+5.52
+],
+[
+"forgot",
+5.52,
+5.92
+],
+[
+"my",
+5.92,
+6.16
+]
+]
+},
+{
+"text": "own name.",
+"from": 6.11,
+"to": 7.43,
+"words": [
+[
+"own",
+6.16,
+6.4
+],
+[
+"name.",
+6.4,
+7.31
+]
+]
+}
+],
+"t1_alan": [
+{
+"text": "Tip:",
+"from": 1.07,
+"to": 2.03,
+"words": [
+[
+"Tip:",
+1.12,
+1.55
+]
+]
+},
+{
+"text": "set a wind-down alarm,",
+"from": 2.03,
+"to": 4.35,
+"words": [
+[
+"set",
+2.08,
+2.56
+],
+[
+"a",
+2.56,
+3.07
+],
+[
+"wind-down",
+3.2,
+3.55
+],
+[
+"alarm,",
+3.6,
+4.4
+]
+]
+},
+{
+"text": "put your phone away",
+"from": 4.35,
+"to": 5.55,
+"words": [
+[
+"put",
+4.4,
+4.64
+],
+[
+"your",
+4.64,
+4.8
+],
+[
+"phone",
+4.8,
+5.12
+],
+[
+"away",
+5.12,
+5.6
+]
+]
+},
+{
+"text": "thirty minutes before bed,",
+"from": 5.55,
+"to": 7.95,
+"words": [
+[
+"thirty",
+5.6,
+5.92
+],
+[
+"minutes",
+5.92,
+6.48
+],
+[
+"before",
+6.48,
+6.83
+],
+[
+"bed,",
+7.04,
+7.71
+]
+]
+},
+{
+"text": "and try to get",
+"from": 7.95,
+"to": 8.83,
+"words": [
+[
+"and",
+8.0,
+8.16
+],
+[
+"try",
+8.16,
+8.4
+],
+[
+"to",
+8.4,
+8.56
+],
+[
+"get",
+8.56,
+8.88
+]
+]
+},
+{
+"text": "seven to eight hours",
+"from": 8.83,
+"to": 11.23,
+"words": [
+[
+"seven",
+8.88,
+9.47
+],
+[
+"to",
+9.6,
+9.95
+],
+[
+"eight",
+10.08,
+10.48
+],
+[
+"hours",
+10.48,
+11.23
+]
+]
+},
+{
+"text": "of sleep.",
+"from": 11.23,
+"to": 12.51,
+"words": [
+[
+"of",
+11.28,
+11.6
+],
+[
+"sleep.",
+11.6,
+12.56
+]
+]
+},
+{
+"text": "And if you drink coffee,",
+"from": 12.51,
+"to": 14.27,
+"words": [
+[
+"And",
+12.56,
+12.56
+],
+[
+"if",
+12.56,
+12.8
+],
+[
+"you",
+12.8,
+13.04
+],
+[
+"drink",
+13.04,
+13.52
+],
+[
+"coffee,",
+13.52,
+14.32
+]
+]
+},
+{
+"text": "stop in the afternoon",
+"from": 14.27,
+"to": 15.95,
+"words": [
+[
+"stop",
+14.32,
+14.83
+],
+[
+"in",
+14.96,
+15.12
+],
+[
+"the",
+15.12,
+15.44
+],
+[
+"afternoon",
+15.44,
+16.0
+]
+]
+},
+{
+"text": "so you can actually",
+"from": 15.95,
+"to": 17.15,
+"words": [
+[
+"so",
+16.0,
+16.32
+],
+[
+"you",
+16.32,
+16.48
+],
+[
+"can",
+16.48,
+16.64
+],
+[
+"actually",
+16.64,
+16.99
+]
+]
+},
+{
+"text": "sleep tonight.",
+"from": 17.15,
+"to": 18.47,
+"words": [
+[
+"sleep",
+17.2,
+17.6
+],
+[
+"tonight.",
+17.6,
+18.35
+]
+]
+}
+],
+"t1_gael": [
+{
+"text": "Okay, fine.",
+"from": 0.27,
+"to": 1.39,
+"words": [
+[
+"Okay,",
+0.32,
+0.67
+],
+[
+"fine.",
+0.96,
+1.44
+]
+]
+},
+{
+"text": "Sleep first,",
+"from": 1.39,
+"to": 2.19,
+"words": [
+[
+"Sleep",
+1.44,
+1.84
+],
+[
+"first,",
+1.84,
+2.24
+]
+]
+},
+{
+"text": "panic second.",
+"from": 2.19,
+"to": 3.384,
+"words": [
+[
+"panic",
+2.24,
+2.64
+],
+[
+"second.",
+2.64,
+3.264
+]
+]
+}
+],
+"t2_mafer": [
+{
+"text": "Hey guys!",
+"from": 1.87,
+"to": 2.59,
+"words": [
+[
+"Hey",
+1.92,
+2.24
+],
+[
+"guys!",
+2.24,
+2.64
+]
+]
+},
+{
+"text": "Ready for the afternoon classes?",
+"from": 2.59,
+"to": 4.43,
+"words": [
+[
+"Ready",
+2.64,
+2.88
+],
+[
+"for",
+2.88,
+3.04
+],
+[
+"the",
+3.04,
+3.2
+],
+[
+"afternoon",
+3.2,
+3.68
+],
+[
+"classes?",
+3.68,
+4.48
+]
+]
+},
+{
+"text": "YES!",
+"from": 4.43,
+"to": 5.91,
+"words": [
+[
+"YES!",
+4.48,
+5.79
+]
+]
+}
+],
+"t2_gael": [
+{
+"text": "Ready! I'm on the all-sugar\u2026",
+"from": 0.19,
+"to": 2.974,
+"words": [
+[
+"Ready!",
+0.24,
+0.72
+],
+[
+"I'm",
+0.72,
+1.296
+],
+[
+"on",
+1.296,
+1.872
+],
+[
+"the",
+1.872,
+2.448
+],
+[
+"all-sugar\u2026",
+2.448,
+3.024
+]
+]
+},
+{
+"text": "\u2026zero-water diet!",
+"from": 2.974,
+"to": 4.323,
+"words": [
+[
+"\u2026zero-water",
+3.024,
+3.6
+],
+[
+"diet!",
+3.6,
+4.203
+]
+]
+}
+],
+"t2_alex": [
+{
+"text": "Bad move.",
+"from": 0.19,
+"to": 1.63,
+"words": [
+[
+"Bad",
+0.24,
+0.56
+],
+[
+"move.",
+0.56,
+1.07
+]
+]
+},
+{
+"text": "Skipping meals or living",
+"from": 1.63,
+"to": 3.79,
+"words": [
+[
+"Skipping",
+1.68,
+2.32
+],
+[
+"meals",
+2.32,
+2.72
+],
+[
+"or",
+2.72,
+2.96
+],
+[
+"living",
+2.96,
+3.55
+]
+]
+},
+{
+"text": "on snacks",
+"from": 3.79,
+"to": 5.39,
+"words": [
+[
+"on",
+3.84,
+4.19
+],
+[
+"snacks",
+4.24,
+5.15
+]
+]
+},
+{
+"text": "makes",
+"from": 5.39,
+"to": 6.43,
+"words": [
+[
+"makes",
+5.44,
+6.03
+]
+]
+},
+{
+"text": "your energy",
+"from": 6.43,
+"to": 7.91,
+"words": [
+[
+"your",
+6.48,
+6.72
+],
+[
+"energy",
+6.72,
+7.79
+]
+]
+},
+{
+"text": "spike and drop faster",
+"from": 8.67,
+"to": 10.51,
+"words": [
+[
+"spike",
+8.72,
+9.23
+],
+[
+"and",
+9.36,
+9.52
+],
+[
+"drop",
+9.52,
+10.0
+],
+[
+"faster",
+10.0,
+10.56
+]
+]
+},
+{
+"text": "than your grades",
+"from": 10.51,
+"to": 12.27,
+"words": [
+[
+"than",
+10.56,
+10.8
+],
+[
+"your",
+10.8,
+11.12
+],
+[
+"grades",
+11.12,
+12.03
+]
+]
+},
+{
+"text": "when you don't study.",
+"from": 12.27,
+"to": 14.072,
+"words": [
+[
+"when",
+12.32,
+12.67
+],
+[
+"you",
+12.72,
+12.96
+],
+[
+"don't",
+12.96,
+13.44
+],
+[
+"study.",
+13.44,
+13.952
+]
+]
+}
+],
+"t2_alan": [
+{
+"text": "You don't need a",
+"from": 0,
+"to": 1.443,
+"words": [
+[
+"You",
+0.0,
+0.35
+],
+[
+"don't",
+0.48,
+0.8
+],
+[
+"need",
+0.8,
+1.12
+],
+[
+"a",
+1.12,
+1.493
+]
+]
+},
+{
+"text": "complicated diet at university.",
+"from": 1.443,
+"to": 3.63,
+"words": [
+[
+"complicated",
+1.493,
+1.867
+],
+[
+"diet",
+1.867,
+2.24
+],
+[
+"at",
+2.24,
+2.48
+],
+[
+"university.",
+2.48,
+3.68
+]
+]
+},
+{
+"text": "Just aim for balanced",
+"from": 3.63,
+"to": 5.15,
+"words": [
+[
+"Just",
+3.68,
+4.03
+],
+[
+"aim",
+4.16,
+4.4
+],
+[
+"for",
+4.4,
+4.64
+],
+[
+"balanced",
+4.64,
+5.2
+]
+]
+},
+{
+"text": "meals: some protein,",
+"from": 5.15,
+"to": 6.75,
+"words": [
+[
+"meals:",
+5.2,
+5.76
+],
+[
+"some",
+5.76,
+6.0
+],
+[
+"protein,",
+6.0,
+6.8
+]
+]
+},
+{
+"text": "complex carbs,",
+"from": 6.75,
+"to": 8.03,
+"words": [
+[
+"complex",
+6.8,
+7.28
+],
+[
+"carbs,",
+7.28,
+8.08
+]
+]
+},
+{
+"text": "fruits or veggies\u2014",
+"from": 8.03,
+"to": 9.71,
+"words": [
+[
+"fruits",
+8.08,
+8.56
+],
+[
+"or",
+8.56,
+8.72
+],
+[
+"veggies\u2014",
+8.72,
+9.76
+]
+]
+},
+{
+"text": "and keep a reusable",
+"from": 9.71,
+"to": 11.31,
+"words": [
+[
+"and",
+9.76,
+10.08
+],
+[
+"keep",
+10.08,
+10.4
+],
+[
+"a",
+10.4,
+10.75
+],
+[
+"reusable",
+10.8,
+11.36
+]
+]
+},
+{
+"text": "water bottle with you.",
+"from": 11.31,
+"to": 13.59,
+"words": [
+[
+"water",
+11.36,
+11.76
+],
+[
+"bottle",
+11.76,
+12.56
+],
+[
+"with",
+12.56,
+12.88
+],
+[
+"you.",
+12.88,
+13.47
+]
+]
+}
+],
+"t2_mafer2": [
+{
+"text": "Drink water, kids.",
+"from": 1.55,
+"to": 2.83,
+"words": [
+[
+"Drink",
+1.6,
+2.0
+],
+[
+"water,",
+2.0,
+2.4
+],
+[
+"kids.",
+2.4,
+2.88
+]
+]
+},
+{
+"text": "Even the mop works\u2026",
+"from": 2.83,
+"to": 4.67,
+"words": [
+[
+"Even",
+2.88,
+3.2
+],
+[
+"the",
+3.2,
+3.52
+],
+[
+"mop",
+3.52,
+3.84
+],
+[
+"works\u2026",
+3.84,
+4.51
+]
+]
+},
+{
+"text": "\u2026better when it's wet.",
+"from": 4.67,
+"to": 7.331,
+"words": [
+[
+"\u2026better",
+4.72,
+5.92
+],
+[
+"when",
+5.92,
+6.27
+],
+[
+"it's",
+6.27,
+6.48
+],
+[
+"wet.",
+6.48,
+7.211
+]
+]
+}
+],
+"t2_replay": [
+{
+"text": "\u2026better when it's wet.",
+"from": 0.19,
+"to": 3.91,
+"words": [
+[
+"\u2026better",
+0.24,
+2.16
+],
+[
+"when",
+2.16,
+2.51
+],
+[
+"it's",
+2.51,
+3.04
+],
+[
+"wet.",
+3.04,
+3.79
+]
+]
+}
+],
+"t2_water": [
+{
+"text": "Alright, alright.",
+"from": 0.19,
+"to": 1.597,
+"words": [
+[
+"Alright,",
+0.24,
+0.943
+],
+[
+"alright.",
+0.943,
+1.647
+]
+]
+},
+{
+"text": "Water is officially cool now.",
+"from": 1.597,
+"to": 4.47,
+"words": [
+[
+"Water",
+1.647,
+2.35
+],
+[
+"is",
+2.48,
+2.8
+],
+[
+"officially",
+2.8,
+3.44
+],
+[
+"cool",
+3.44,
+3.84
+],
+[
+"now.",
+3.84,
+4.35
+]
+]
+}
+],
+"t3_fer": [
+{
+"text": "Midterms, group projects, presentations\u2026",
+"from": 0.27,
+"to": 3.55,
+"words": [
+[
+"Midterms,",
+0.32,
+1.36
+],
+[
+"group",
+1.36,
+2.0
+],
+[
+"projects,",
+2.0,
+2.56
+],
+[
+"presentations\u2026",
+2.56,
+3.6
+]
+]
+},
+{
+"text": "I feel like my",
+"from": 3.55,
+"to": 4.43,
+"words": [
+[
+"I",
+3.6,
+3.76
+],
+[
+"feel",
+3.76,
+4.0
+],
+[
+"like",
+4.0,
+4.24
+],
+[
+"my",
+4.24,
+4.48
+]
+]
+},
+{
+"text": "head is going to explode!",
+"from": 4.43,
+"to": 7.91,
+"words": [
+[
+"head",
+4.48,
+5.2
+],
+[
+"is",
+5.2,
+5.55
+],
+[
+"going",
+5.68,
+6.03
+],
+[
+"to",
+6.16,
+6.4
+],
+[
+"explode!",
+6.4,
+7.79
+]
+]
+}
+],
+"t3_replay": [
+{
+"text": "\u2026going to EXPLODE!",
+"from": 0.35,
+"to": 2.87,
+"words": [
+[
+"\u2026going",
+0.4,
+0.96
+],
+[
+"to",
+0.96,
+1.2
+],
+[
+"EXPLODE!",
+1.2,
+2.75
+]
+]
+}
+],
+"t3_nicole": [
+{
+"text": "Stress is part of",
+"from": 0,
+"to": 1.71,
+"words": [
+[
+"Stress",
+0.0,
+0.88
+],
+[
+"is",
+0.88,
+1.23
+],
+[
+"part",
+1.28,
+1.52
+],
+[
+"of",
+1.52,
+1.76
+]
+]
+},
+{
+"text": "university life, people.",
+"from": 1.71,
+"to": 3.95,
+"words": [
+[
+"university",
+1.76,
+2.67
+],
+[
+"life,",
+2.8,
+3.15
+],
+[
+"people.",
+3.28,
+4.0
+]
+]
+},
+{
+"text": "Ignoring it",
+"from": 3.95,
+"to": 5.15,
+"words": [
+[
+"Ignoring",
+4.0,
+4.56
+],
+[
+"it",
+4.56,
+4.88
+]
+]
+},
+{
+"text": "doesn't make it disappear.",
+"from": 5.15,
+"to": 7.43,
+"words": [
+[
+"doesn't",
+5.2,
+5.76
+],
+[
+"make",
+5.76,
+6.08
+],
+[
+"it",
+6.08,
+6.32
+],
+[
+"disappear.",
+6.32,
+7.31
+]
+]
+}
+],
+"t3_alex_a": [
+{
+"text": "When stressed,",
+"from": 0.19,
+"to": 2.51,
+"words": [
+[
+"When",
+0.24,
+0.72
+],
+[
+"stressed,",
+0.72,
+2.56
+]
+]
+},
+{
+"text": "take small steps,",
+"from": 2.51,
+"to": 4.51,
+"words": [
+[
+"take",
+2.56,
+2.91
+],
+[
+"small",
+3.04,
+3.6
+],
+[
+"steps,",
+3.6,
+4.56
+]
+]
+},
+{
+"text": "rest briefly,",
+"from": 4.51,
+"to": 6.136,
+"words": [
+[
+"rest",
+4.56,
+5.12
+],
+[
+"briefly,",
+5.12,
+6.016
+]
+]
+}
+],
+"t3_alex_b": [
+{
+"text": "and talk",
+"from": 0.19,
+"to": 2.51,
+"words": [
+[
+"and",
+0.24,
+1.175
+],
+[
+"talk",
+1.175,
+2.11
+]
+]
+},
+{
+"text": "to someone",
+"from": 2.51,
+"to": 3.67,
+"words": [
+[
+"to",
+2.56,
+2.88
+],
+[
+"someone",
+2.88,
+3.55
+]
+]
+},
+{
+"text": "you trust.",
+"from": 4.27,
+"to": 5.43,
+"words": [
+[
+"you",
+4.32,
+4.56
+],
+[
+"trust.",
+4.56,
+5.31
+]
+]
+}
+],
+"t3_alan": [
+{
+"text": "Try the box breathing",
+"from": 0.27,
+"to": 1.87,
+"words": [
+[
+"Try",
+0.32,
+0.72
+],
+[
+"the",
+0.72,
+0.96
+],
+[
+"box",
+0.96,
+1.36
+],
+[
+"breathing",
+1.36,
+1.92
+]
+]
+},
+{
+"text": "method when you feel overwhelmed:",
+"from": 1.87,
+"to": 5.31,
+"words": [
+[
+"method",
+1.92,
+2.72
+],
+[
+"when",
+2.72,
+2.96
+],
+[
+"you",
+2.96,
+3.28
+],
+[
+"feel",
+3.28,
+3.63
+],
+[
+"overwhelmed:",
+4.08,
+5.36
+]
+]
+},
+{
+"text": "inhale for four seconds,",
+"from": 5.31,
+"to": 7.15,
+"words": [
+[
+"inhale",
+5.36,
+5.68
+],
+[
+"for",
+5.68,
+6.08
+],
+[
+"four",
+6.08,
+6.4
+],
+[
+"seconds,",
+6.4,
+7.2
+]
+]
+},
+{
+"text": "hold for four,",
+"from": 7.15,
+"to": 8.59,
+"words": [
+[
+"hold",
+7.2,
+7.6
+],
+[
+"for",
+7.6,
+7.92
+],
+[
+"four,",
+7.92,
+8.64
+]
+]
+},
+{
+"text": "exhale for four,",
+"from": 8.59,
+"to": 9.79,
+"words": [
+[
+"exhale",
+8.64,
+8.96
+],
+[
+"for",
+8.96,
+9.36
+],
+[
+"four,",
+9.36,
+9.84
+]
+]
+},
+{
+"text": "hold for four.",
+"from": 9.79,
+"to": 11.15,
+"words": [
+[
+"hold",
+9.84,
+10.16
+],
+[
+"for",
+10.16,
+10.4
+],
+[
+"four.",
+10.4,
+11.2
+]
+]
+},
+{
+"text": "Let's do one quick round.",
+"from": 11.15,
+"to": 13.35,
+"words": [
+[
+"Let's",
+11.2,
+11.6
+],
+[
+"do",
+11.6,
+11.76
+],
+[
+"one",
+11.76,
+12.0
+],
+[
+"quick",
+12.0,
+12.48
+],
+[
+"round.",
+12.48,
+13.23
+]
+]
+}
+],
+"t3_gael": [
+{
+"text": "Okay\u2026",
+"from": 2.91,
+"to": 3.23,
+"words": [
+[
+"Okay\u2026",
+2.96,
+3.28
+]
+]
+},
+{
+"text": "that actually felt nice.",
+"from": 3.23,
+"to": 5.19,
+"words": [
+[
+"that",
+3.28,
+3.6
+],
+[
+"actually",
+3.6,
+3.95
+],
+[
+"felt",
+4.0,
+4.4
+],
+[
+"nice.",
+4.4,
+5.07
+]
+]
+}
+],
+"t4_a": [
+{
+"text": "Sitting for hours",
+"from": 0.27,
+"to": 2.27,
+"words": [
+[
+"Sitting",
+0.32,
+0.96
+],
+[
+"for",
+0.96,
+1.2
+],
+[
+"hours",
+1.2,
+2.03
+]
+]
+},
+{
+"text": "stiffens your back and neck,",
+"from": 2.27,
+"to": 4.51,
+"words": [
+[
+"stiffens",
+2.32,
+3.15
+],
+[
+"your",
+3.28,
+3.6
+],
+[
+"back",
+3.6,
+3.95
+],
+[
+"and",
+4.0,
+4.24
+],
+[
+"neck,",
+4.24,
+4.56
+]
+]
+},
+{
+"text": "and sharing tight classrooms",
+"from": 4.51,
+"to": 6.43,
+"words": [
+[
+"and",
+4.56,
+4.8
+],
+[
+"sharing",
+4.8,
+5.28
+],
+[
+"tight",
+5.28,
+5.76
+],
+[
+"classrooms",
+5.76,
+6.48
+]
+]
+},
+{
+"text": "with dozens of people",
+"from": 6.43,
+"to": 8.19,
+"words": [
+[
+"with",
+6.48,
+6.64
+],
+[
+"dozens",
+6.64,
+7.36
+],
+[
+"of",
+7.36,
+7.68
+],
+[
+"people",
+7.68,
+8.24
+]
+]
+},
+{
+"text": "means germs travel fast.",
+"from": 8.19,
+"to": 10.95,
+"words": [
+[
+"means",
+8.24,
+8.72
+],
+[
+"germs",
+8.72,
+9.52
+],
+[
+"travel",
+9.52,
+10.11
+],
+[
+"fast.",
+10.16,
+10.83
+]
+]
+}
+],
+"t4_b": [
+{
+"text": "Stand up between classes,",
+"from": 0.19,
+"to": 2.19,
+"words": [
+[
+"Stand",
+0.24,
+0.72
+],
+[
+"up",
+0.72,
+1.04
+],
+[
+"between",
+1.04,
+1.39
+],
+[
+"classes,",
+1.52,
+2.24
+]
+]
+},
+{
+"text": "stretch your shoulders",
+"from": 2.19,
+"to": 3.79,
+"words": [
+[
+"stretch",
+2.24,
+2.72
+],
+[
+"your",
+2.72,
+3.04
+],
+[
+"shoulders",
+3.04,
+3.71
+]
+]
+},
+{
+"text": "and back,",
+"from": 3.79,
+"to": 4.91,
+"words": [
+[
+"and",
+3.84,
+4.16
+],
+[
+"back,",
+4.16,
+4.96
+]
+]
+},
+{
+"text": "and go for a",
+"from": 4.91,
+"to": 5.87,
+"words": [
+[
+"and",
+4.96,
+5.2
+],
+[
+"go",
+5.2,
+5.44
+],
+[
+"for",
+5.44,
+5.68
+],
+[
+"a",
+5.68,
+5.92
+]
+]
+},
+{
+"text": "short walk",
+"from": 5.87,
+"to": 7.31,
+"words": [
+[
+"short",
+5.92,
+6.24
+],
+[
+"walk",
+6.24,
+6.83
+]
+]
+},
+{
+"text": "outside if you can.",
+"from": 7.31,
+"to": 9.336,
+"words": [
+[
+"outside",
+7.36,
+8.19
+],
+[
+"if",
+8.24,
+8.48
+],
+[
+"you",
+8.48,
+8.64
+],
+[
+"can.",
+8.64,
+9.216
+]
+]
+}
+],
+"t4_c": [
+{
+"text": "And wash your hands",
+"from": 0.27,
+"to": 2.51,
+"words": [
+[
+"And",
+0.32,
+0.67
+],
+[
+"wash",
+0.72,
+1.2
+],
+[
+"your",
+1.2,
+1.55
+],
+[
+"hands",
+1.68,
+2.27
+]
+]
+},
+{
+"text": "or use sanitizer\u2014",
+"from": 2.51,
+"to": 5.07,
+"words": [
+[
+"or",
+2.56,
+2.91
+],
+[
+"use",
+3.12,
+3.47
+],
+[
+"sanitizer\u2014",
+3.68,
+5.12
+]
+]
+},
+{
+"text": "especially before eating",
+"from": 5.07,
+"to": 7.07,
+"words": [
+[
+"especially",
+5.12,
+6.0
+],
+[
+"before",
+6.0,
+6.35
+],
+[
+"eating",
+6.48,
+7.07
+]
+]
+},
+{
+"text": "and after touching shared",
+"from": 7.07,
+"to": 9.47,
+"words": [
+[
+"and",
+7.12,
+7.47
+],
+[
+"after",
+7.52,
+7.87
+],
+[
+"touching",
+7.92,
+8.56
+],
+[
+"shared",
+8.56,
+9.52
+]
+]
+},
+{
+"text": "desks or doorknobs.",
+"from": 9.47,
+"to": 12.59,
+"words": [
+[
+"desks",
+9.52,
+10.11
+],
+[
+"or",
+10.16,
+10.51
+],
+[
+"doorknobs.",
+10.56,
+12.43
+]
+]
+},
+{
+"text": "Nobody wants to spend",
+"from": 12.59,
+"to": 15.15,
+"words": [
+[
+"Nobody",
+12.64,
+13.31
+],
+[
+"wants",
+13.44,
+14.16
+],
+[
+"to",
+14.16,
+14.51
+],
+[
+"spend",
+14.64,
+15.15
+]
+]
+},
+{
+"text": "finals week",
+"from": 15.15,
+"to": 15.87,
+"words": [
+[
+"finals",
+15.2,
+15.79
+],
+[
+"week",
+15.79,
+15.92
+]
+]
+},
+{
+"text": "with",
+"from": 15.87,
+"to": 16.39,
+"words": [
+[
+"with",
+15.92,
+16.27
+]
+]
+},
+{
+"text": "a fever.",
+"from": 18.27,
+"to": 19.59,
+"words": [
+[
+"a",
+18.32,
+18.56
+],
+[
+"fever.",
+18.56,
+19.47
+]
+]
+}
+],
+"out_a": [
+{
+"text": "Sleep well,",
+"from": 0.43,
+"to": 1.51,
+"words": [
+[
+"Sleep",
+0.48,
+1.04
+],
+[
+"well,",
+1.04,
+1.39
+]
+]
+},
+{
+"text": "eat balanced meals,",
+"from": 2.19,
+"to": 4.67,
+"words": [
+[
+"eat",
+2.24,
+2.64
+],
+[
+"balanced",
+2.64,
+3.68
+],
+[
+"meals,",
+3.68,
+4.72
+]
+]
+},
+{
+"text": "drink water,",
+"from": 4.67,
+"to": 6.59,
+"words": [
+[
+"drink",
+4.72,
+5.2
+],
+[
+"water,",
+5.2,
+6.64
+]
+]
+},
+{
+"text": "manage your stress before",
+"from": 6.59,
+"to": 8.43,
+"words": [
+[
+"manage",
+6.64,
+7.28
+],
+[
+"your",
+7.28,
+7.52
+],
+[
+"stress",
+7.52,
+8.11
+],
+[
+"before",
+8.24,
+8.48
+]
+]
+},
+{
+"text": "it manages you,",
+"from": 8.43,
+"to": 9.99,
+"words": [
+[
+"it",
+8.48,
+8.83
+],
+[
+"manages",
+8.88,
+9.52
+],
+[
+"you,",
+9.52,
+9.87
+]
+]
+},
+{
+"text": "and move your body!",
+"from": 12.35,
+"to": 13.87,
+"words": [
+[
+"and",
+12.4,
+12.64
+],
+[
+"move",
+12.64,
+12.88
+],
+[
+"your",
+12.88,
+13.12
+],
+[
+"body!",
+13.12,
+13.71
+]
+]
+},
+{
+"text": "Take",
+"from": 13.87,
+"to": 14.83,
+"words": [
+[
+"Take",
+13.92,
+14.27
+]
+]
+},
+{
+"text": "care\u2026",
+"from": 14.83,
+"to": 15.59,
+"words": [
+[
+"care\u2026",
+14.88,
+15.47
+]
+]
+}
+],
+"out_b": [
+{
+"text": "\u2026and\u2026",
+"from": 0.43,
+"to": 0.95,
+"words": [
+[
+"\u2026and\u2026",
+0.48,
+0.83
+]
+]
+},
+{
+"text": "see",
+"from": 2.35,
+"to": 3.23,
+"words": [
+[
+"see",
+2.4,
+2.75
+]
+]
+},
+{
+"text": "you next time!",
+"from": 3.23,
+"to": 4.63,
+"words": [
+[
+"you",
+3.28,
+3.6
+],
+[
+"next",
+3.6,
+3.92
+],
+[
+"time!",
+3.92,
+4.51
+]
+]
+}
+],
+"out_five": [
+{
+"text": "Give me five, guys!",
+"from": 1.07,
+"to": 2.59,
+"words": [
+[
+"Give",
+1.12,
+1.36
+],
+[
+"me",
+1.36,
+1.68
+],
+[
+"five,",
+1.68,
+2.08
+],
+[
+"guys!",
+2.08,
+2.64
+]
+]
+},
+{
+"text": "Enjoy the university!",
+"from": 2.59,
+"to": 4.43,
+"words": [
+[
+"Enjoy",
+2.64,
+3.15
+],
+[
+"the",
+3.2,
+3.36
+],
+[
+"university!",
+3.36,
+4.48
+]
+]
+},
+{
+"text": "YAY!",
+"from": 4.43,
+"to": 5.51,
+"words": [
+[
+"YAY!",
+4.48,
+5.39
+]
+]
+}
+]
+}

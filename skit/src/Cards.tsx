@@ -1,31 +1,24 @@
 import React from "react";
-import {
-  AbsoluteFill,
-  Freeze,
-  interpolate,
-  OffthreadVideo,
-  spring,
-  staticFile,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
+import { AbsoluteFill, Freeze, interpolate, OffthreadVideo, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Brain, Check, Clapperboard, Footprints, Lightbulb, Moon, Salad, Sparkles, Wind } from "lucide-react";
 import { CardItem, TIPS, Trans } from "./data";
-import { BODY, clamp, DISPLAY, MARKER, Outline, PopBg, Sfx, Stamp, TransWrap } from "./fx";
+import { clamp, FadeUp, FONT, glass, GlassBg, Rise, Sfx, TransWrap } from "./fx";
 
-const useS = (at: number, cfg = { damping: 12, stiffness: 180 }) => {
+const TIP_ICONS = [Moon, Salad, Brain, Footprints];
+const TIP_BG: [string, number][] = [
+  ["t1_alex", 4],
+  ["t2_alex", 3],
+  ["t3_fer", 2],
+  ["t4_a", 3],
+];
+const SMALL = new Set(["on", "the", "of", "from", "and", "a", "to", "in", "your"]);
+const nice = (t: string) =>
+  t.toLowerCase().split(" ").map((w, i) => (i > 0 && SMALL.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(" ");
+
+const useS = (at: number, damping = 22) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  return spring({ frame: f - at, fps, config: cfg });
-};
-
-const Slam: React.FC<{ at: number; children: React.ReactNode; rot?: number; style?: React.CSSProperties }> = ({ at, children, rot = 0, style }) => {
-  const f = useCurrentFrame();
-  const s = useS(at, { damping: 10, stiffness: 200 });
-  return (
-    <div style={{ transform: `scale(${interpolate(s, [0, 1], [2.6, 1])}) rotate(${rot}deg)`, opacity: f < at ? 0 : Math.min(1, s * 1.5), ...style }}>
-      {children}
-    </div>
-  );
+  return spring({ frame: f - at, fps, config: { damping, stiffness: 120 } });
 };
 
 const Still: React.FC<{ src: string; at: number; style?: React.CSSProperties }> = ({ src, at, style }) => (
@@ -36,87 +29,127 @@ const Still: React.FC<{ src: string; at: number; style?: React.CSSProperties }> 
   </div>
 );
 
+const Kicker: React.FC<{ children: React.ReactNode; color?: string; at?: number }> = ({ children, color = "#7CC4FF", at = 0 }) => (
+  <FadeUp at={at} dist={20}>
+    <div
+      style={{
+        ...glass(0.8),
+        borderRadius: 999,
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 14,
+        padding: "12px 28px",
+        fontFamily: FONT,
+        fontWeight: 600,
+        fontSize: 30,
+        letterSpacing: 4,
+        textTransform: "uppercase",
+        color: "rgba(255,255,255,0.92)",
+      }}
+    >
+      <div style={{ width: 12, height: 12, borderRadius: 6, background: color, boxShadow: `0 0 14px ${color}` }} />
+      {children}
+    </div>
+  </FadeUp>
+);
+
+const Panel: React.FC<{ at?: number; children: React.ReactNode; style?: React.CSSProperties; strength?: number }> = ({ at = 0, children, style, strength = 1 }) => {
+  const s = useS(at);
+  return (
+    <div
+      style={{
+        ...glass(strength),
+        opacity: s,
+        transform: `translateY(${(1 - s) * 50}px) scale(${0.96 + 0.04 * s})`,
+        filter: `blur(${(1 - s) * 12}px)`,
+        ...style,
+      }}
+    >
+      {children}
+    </div>
+  );
+};
+
 // ───────────────── TITLE ─────────────────
 const Title: React.FC = () => {
   const f = useCurrentFrame();
-  const float = Math.sin(f / 12) * 8;
   return (
     <AbsoluteFill>
-      <PopBg color="#2B2D9B" color2="#0B0B2A" />
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", transform: `translateY(${float}px)` }}>
-        <Slam at={2} rot={-4}>
-          <div style={{ fontFamily: MARKER, fontSize: 96, color: "#FFD400", textShadow: "0 8px 0 #000" }}>Alex's</div>
-        </Slam>
-        <Slam at={10}>
-          <Outline size={190} color="#FF3D7F" stroke={18}>DECLASSIFIED</Outline>
-        </Slam>
-        <Slam at={20} rot={2}>
-          <div style={{ fontFamily: DISPLAY, fontSize: 78, color: "#111", background: "#FFD400", padding: "18px 40px 6px", borderRadius: 18, border: "8px solid #111", marginTop: 16 }}>
-            UNIVERSITY SURVIVAL GUIDE
-          </div>
-        </Slam>
-        <div style={{ marginTop: 40 }}>
-          <Stamp at={38} size={110} rot={-7} color="#24C35A">❤️ HEALTH EDITION</Stamp>
-        </div>
+      <GlassBg src="intro" at={14} tint="#4F6BFF" tint2="#FF5FA2" />
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+        <Panel at={0} style={{ padding: "70px 110px 76px", display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <Kicker at={6} color="#FF8FB8">English Final Project</Kicker>
+          <div style={{ height: 34 }} />
+          <Rise text="Alex's Declassified" at={12} size={128} weight={800} stagger={4} />
+          <Rise text="University Survival Guide" at={24} size={78} weight={600} color="rgba(255,255,255,0.86)" stagger={3} style={{ marginTop: 6 }} />
+          <FadeUp at={48} style={{ marginTop: 44 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: FONT, fontWeight: 700, fontSize: 50, color: "white" }}>
+              <div style={{ width: 70, height: 2, background: "rgba(255,255,255,0.6)" }} />
+              <span style={{ background: "linear-gradient(90deg,#8CF5B0,#7CC4FF)", WebkitBackgroundClip: "text", color: "transparent" }}>Health Edition</span>
+              <div style={{ width: 70, height: 2, background: "rgba(255,255,255,0.6)" }} />
+            </div>
+          </FadeUp>
+        </Panel>
       </AbsoluteFill>
+      <AbsoluteFill style={{ opacity: interpolate(f, [0, 10], [1, 0], clamp), background: "white" }} />
       <Sfx at={0} name="music_intro" vol={0.75} />
-      <Sfx at={2} name="pop1" vol={0.5} />
-      <Sfx at={10} name="whoosh3" vol={0.5} />
-      <Sfx at={20} name="pop2" vol={0.6} />
-      <Sfx at={38} name="boom" vol={0.7} />
-      <Sfx at={138} name="riser" vol={0.45} />
+      <Sfx at={10} name="whoosh3" vol={0.4} />
+      <Sfx at={48} name="sparkle" vol={0.35} />
+      <Sfx at={138} name="riser" vol={0.4} />
     </AbsoluteFill>
   );
 };
 
 // ───────────────── STARRING ─────────────────
 const CAST = [
-  { name: "ALEX", role: "Your guide (allegedly)", src: "intro", at: 4.6, color: "#FF3D7F", rot: -4 },
-  { name: "ALAN", role: "Mr. Practical", src: "t2_alan", at: 1.2, color: "#00C2FF", rot: 3 },
-  { name: "GAEL", role: "Professional napper", src: "t1_gael", at: 0.5, color: "#FFD400", rot: -2 },
+  { name: "Alex", role: "Your guide (allegedly)", src: "intro", at: 4.6, color: "#FF8FB8" },
+  { name: "Alan", role: "Mr. Practical", src: "t2_alan", at: 1.2, color: "#7CC4FF" },
+  { name: "Gael", role: "Professional napper", src: "t1_gael", at: 0.5, color: "#FFB86B" },
 ];
 const Starring: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill>
-      <PopBg color="#FF7A00" color2="#5A1A00" />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 50 }}>
-        <Slam at={0}>
-          <Outline size={110} color="#FFD400">STARRING</Outline>
-        </Slam>
+      <GlassBg src="t2_alan" at={1.2} tint="#FF8A5B" tint2="#7C5CFF" />
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 70 }}>
+        <Kicker color="#FFB86B">Starring</Kicker>
       </AbsoluteFill>
-      <AbsoluteFill style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 50, paddingTop: 60 }}>
+      <AbsoluteFill style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 46, paddingTop: 40 }}>
         {CAST.map((c, i) => {
-          const at = 12 + i * 32;
-          const s = spring({ frame: f - at, fps: 30, config: { damping: 13 } });
+          const at = 10 + i * 26;
+          const s = spring({ frame: f - at, fps: 30, config: { damping: 22, stiffness: 110 } });
           return (
             <div
               key={c.name}
               style={{
-                width: 520,
-                transform: `translateY(${interpolate(s, [0, 1], [900, 0])}px) rotate(${c.rot}deg)`,
-                background: "white",
-                padding: 16,
-                paddingBottom: 24,
-                borderRadius: 18,
-                boxShadow: "0 18px 0 rgba(0,0,0,0.35)",
+                ...glass(1),
+                width: 500,
+                padding: 18,
+                paddingBottom: 30,
+                opacity: s,
+                transform: `translateY(${(1 - s) * 140}px) scale(${0.94 + 0.06 * s})`,
+                filter: `blur(${(1 - s) * 14}px)`,
               }}
             >
-              <Still src={c.src} at={c.at} style={{ width: 488, height: 520, borderRadius: 10 }} />
-              <div style={{ fontFamily: DISPLAY, fontSize: 92, color: "#111", textAlign: "center", marginTop: 14, lineHeight: 1 }}>
-                <span style={{ background: c.color, padding: "6px 24px 0", borderRadius: 12 }}>{c.name}</span>
+              <Still src={c.src} at={c.at} style={{ width: 464, height: 500, borderRadius: 18 }} />
+              <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 24, paddingLeft: 10 }}>
+                <div style={{ width: 8, height: 54, borderRadius: 4, background: c.color, boxShadow: `0 0 16px ${c.color}` }} />
+                <div>
+                  <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 60, color: "white", letterSpacing: -1.5, lineHeight: 1 }}>{c.name}</div>
+                  <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: 30, color: "rgba(255,255,255,0.75)", marginTop: 6 }}>{c.role}</div>
+                </div>
               </div>
-              <div style={{ fontFamily: MARKER, fontSize: 38, color: "#333", textAlign: "center", marginTop: 12 }}>{c.role}</div>
-              <Sfx at={at} name="whoosh1" vol={0.5} />
-              <Sfx at={at + 6} name="pop1" vol={0.5} />
+              <Sfx at={at} name="whoosh1" vol={0.35} />
             </div>
           );
         })}
       </AbsoluteFill>
-      <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 46 }}>
-        <div style={{ opacity: interpolate(f, [120, 135], [0, 1], clamp), fontFamily: BODY, fontWeight: 900, fontSize: 40, color: "white", background: "#111", padding: "12px 30px", borderRadius: 14 }}>
-          ⭐ Main characters: Alex · Alan · Gael &nbsp;|&nbsp; Extras: Nicole · Mafer · Fer
-        </div>
+      <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 50 }}>
+        <FadeUp at={100}>
+          <div style={{ ...glass(0.7), borderRadius: 999, padding: "14px 34px", fontFamily: FONT, fontWeight: 600, fontSize: 32, color: "rgba(255,255,255,0.9)" }}>
+            Main characters: Alex · Alan · Gael <span style={{ opacity: 0.45, margin: "0 14px" }}>|</span> Extras: Nicole · Mafer · Fer
+          </div>
+        </FadeUp>
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -127,38 +160,41 @@ const Toc: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill>
-      <Notebook />
-      <AbsoluteFill style={{ padding: "90px 0 0 330px" }}>
-        <Slam at={0} rot={-2}>
-          <div style={{ fontFamily: MARKER, fontSize: 100, color: "#1B3A9B" }}>Today's survival guide:</div>
-        </Slam>
-        {TIPS.map((t, i) => {
-          const at = 18 + i * 22;
-          const s = spring({ frame: f - at, fps: 30, config: { damping: 12 } });
-          return (
-            <div key={i} style={{ display: "flex", alignItems: "center", gap: 28, marginTop: 30, opacity: s, transform: `translateX(${(1 - s) * 200}px)` }}>
-              <div style={{ fontFamily: DISPLAY, fontSize: 72, color: "white", background: t.color, width: 130, textAlign: "center", padding: "14px 0 2px", borderRadius: 18, border: "6px solid #111" }}>#{t.n}</div>
-              <div style={{ fontFamily: DISPLAY, fontSize: 64, color: "#111" }}>
-                {t.emoji} {t.sub.toUpperCase()}
-              </div>
-              <Sfx at={at} name="pop1" vol={0.5} />
-            </div>
-          );
-        })}
+      <GlassBg src="t1_alan" at={6} tint="#3D7BFF" tint2="#45E0A5" />
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+        <Panel style={{ width: 1300, padding: "60px 80px 70px" }}>
+          <Kicker color="#7CC4FF">Today's survival guide</Kicker>
+          <div style={{ marginTop: 34 }}>
+            {TIPS.map((t, i) => {
+              const at = 14 + i * 14;
+              const s = spring({ frame: f - at, fps: 30, config: { damping: 22, stiffness: 120 } });
+              const Icon = TIP_ICONS[i];
+              return (
+                <div
+                  key={i}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 30,
+                    padding: "20px 0",
+                    borderTop: i ? "1px solid rgba(255,255,255,0.16)" : undefined,
+                    opacity: s,
+                    transform: `translateX(${(1 - s) * 80}px)`,
+                    filter: `blur(${(1 - s) * 10}px)`,
+                  }}
+                >
+                  <div style={{ fontFamily: FONT, fontWeight: 300, fontSize: 40, color: "rgba(255,255,255,0.5)", width: 70 }}>0{t.n}</div>
+                  <div style={{ width: 78, height: 78, borderRadius: 22, background: `${t.color}33`, border: `1.5px solid ${t.color}88`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Icon size={40} color={t.color} strokeWidth={2.2} />
+                  </div>
+                  <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 58, color: "white", letterSpacing: -1.2 }}>{t.sub}</div>
+                  <Sfx at={at} name="pop2" vol={0.28} />
+                </div>
+              );
+            })}
+          </div>
+        </Panel>
       </AbsoluteFill>
-    </AbsoluteFill>
-  );
-};
-
-const Notebook: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <AbsoluteFill style={{ background: "#FFFDF4" }}>
-      <AbsoluteFill style={{ backgroundImage: "repeating-linear-gradient(0deg, transparent 0 78px, #9CC3F0 78px 81px)", backgroundPosition: `0 ${f * 0.4}px` }} />
-      <div style={{ position: "absolute", left: 260, top: 0, bottom: 0, width: 5, background: "#F27D7D" }} />
-      {Array.from({ length: 8 }, (_, i) => (
-        <div key={i} style={{ position: "absolute", left: 90, top: 80 + i * 130, width: 60, height: 60, borderRadius: 30, background: "#ddd", boxShadow: "inset 0 6px 8px rgba(0,0,0,0.25)" }} />
-      ))}
     </AbsoluteFill>
   );
 };
@@ -167,31 +203,40 @@ const Notebook: React.FC = () => {
 const Tip: React.FC<{ tip: number }> = ({ tip }) => {
   const t = TIPS[tip];
   const f = useCurrentFrame();
-  const words = t.title.split(" ");
+  const Icon = TIP_ICONS[tip];
+  const [bg, at] = TIP_BG[tip];
+  const iconS = useS(0, 16);
   return (
     <AbsoluteFill>
-      <PopBg color={t.color} color2="#111" />
+      <GlassBg src={bg} at={at} tint={t.color} tint2="#6B5CFF" />
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-        <div style={{ position: "absolute", fontFamily: DISPLAY, fontSize: 900, color: "rgba(255,255,255,0.12)", transform: `scale(${1 + f / 600})`, lineHeight: 1 }}>#{t.n}</div>
-        <Slam at={0} rot={-5}>
-          <Stamp size={130} rot={0} color="#111">TIP #{t.n}</Stamp>
-        </Slam>
-        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", maxWidth: 1600, gap: "0 30px", marginTop: 40 }}>
-          {words.map((w, i) => (
-            <Slam key={i} at={10 + i * 4}>
-              <Outline size={110}>{w}</Outline>
-            </Slam>
-          ))}
-        </div>
-        <div style={{ marginTop: 30, opacity: interpolate(f, [30, 40], [0, 1], clamp), fontFamily: MARKER, fontSize: 62, color: "white", textShadow: "0 6px 0 #000" }}>
-          {t.emoji} {t.sub}
+        <div style={{ position: "absolute", fontFamily: FONT, fontWeight: 900, fontSize: 820, color: "rgba(255,255,255,0.06)", letterSpacing: -40, transform: `scale(${1 + f / 900})` }}>0{t.n}</div>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <div
+            style={{
+              ...glass(1),
+              width: 150,
+              height: 150,
+              borderRadius: 44,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              transform: `scale(${iconS}) rotate(${(1 - iconS) * -20}deg)`,
+              opacity: iconS,
+            }}
+          >
+            <Icon size={78} color={t.color} strokeWidth={2} />
+          </div>
+          <div style={{ height: 34 }} />
+          <Kicker color={t.color} at={6}>Tip 0{t.n}</Kicker>
+          <Rise text={nice(t.title)} at={12} size={104} stagger={3} style={{ maxWidth: 1600, textAlign: "center", marginTop: 26 }} />
+          <FadeUp at={34} style={{ marginTop: 20 }}>
+            <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: 46, color: "rgba(255,255,255,0.8)" }}>{t.sub}</div>
+          </FadeUp>
         </div>
       </AbsoluteFill>
-      <Sfx at={0} name="boom" vol={0.55} />
-      <Sfx at={2} name="ding" vol={0.4} />
-      {words.map((_, i) => (
-        <Sfx key={i} at={10 + i * 4} name="pop2" vol={0.35} />
-      ))}
+      <Sfx at={0} name="whoosh3" vol={0.45} />
+      <Sfx at={4} name="ding" vol={0.25} />
     </AbsoluteFill>
   );
 };
@@ -200,62 +245,66 @@ const Tip: React.FC<{ tip: number }> = ({ tip }) => {
 const Recap: React.FC<{ tip: number; items: string[] }> = ({ tip, items }) => {
   const t = TIPS[tip];
   const f = useCurrentFrame();
+  const [bg, at0] = TIP_BG[tip];
   return (
     <AbsoluteFill>
-      <Notebook />
-      <AbsoluteFill style={{ padding: "80px 0 0 330px" }}>
-        <Slam at={0} rot={-2}>
-          <div style={{ fontFamily: DISPLAY, fontSize: 96, color: "#111" }}>
-            TIP #{t.n} RECAP <span style={{ color: t.color, WebkitTextStroke: "4px #111" }}>✔</span>
+      <GlassBg src={bg} at={at0 + 2} tint={t.color} tint2="#3B2BFF" />
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+        <Panel style={{ width: 1360, padding: "56px 76px 64px" }}>
+          <Kicker color={t.color}>Tip 0{t.n} · Recap</Kicker>
+          <div style={{ marginTop: 30 }}>
+            {items.map((it, i) => {
+              const at = 16 + i * 24;
+              const s = spring({ frame: f - at, fps: 30, config: { damping: 20, stiffness: 140 } });
+              const ck = spring({ frame: f - at - 8, fps: 30, config: { damping: 12, stiffness: 180 } });
+              return (
+                <div key={i} style={{ display: "flex", alignItems: "center", gap: 28, padding: "18px 0", opacity: s, transform: `translateY(${(1 - s) * 30}px)`, filter: `blur(${(1 - s) * 8}px)` }}>
+                  <div style={{ width: 62, height: 62, borderRadius: 31, background: ck > 0.05 ? t.color : "rgba(255,255,255,0.1)", border: "1.5px solid rgba(255,255,255,0.4)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                    <div style={{ transform: `scale(${ck})` }}>
+                      <Check size={36} color="#0b0d17" strokeWidth={3.2} />
+                    </div>
+                  </div>
+                  <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 54, color: "white", letterSpacing: -0.8 }}>{it}</div>
+                  <Sfx at={at + 8} name="pop2" vol={0.3} />
+                </div>
+              );
+            })}
           </div>
-        </Slam>
-        {items.map((it, i) => {
-          const at = 22 + i * 28;
-          const s = spring({ frame: f - at, fps: 30, config: { damping: 12 } });
-          const strike = interpolate(f, [at + 10, at + 20], [0, 100], clamp);
-          return (
-            <div key={i} style={{ marginTop: 36, display: "flex", alignItems: "center", gap: 26, opacity: f < at ? 0 : 1 }}>
-              <div style={{ width: 70, height: 70, border: "6px solid #111", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", background: "white" }}>
-                <span style={{ fontFamily: DISPLAY, fontSize: 70, color: "#24C35A", transform: `scale(${s})`, lineHeight: 1, marginTop: 10 }}>✓</span>
-              </div>
-              <div style={{ fontFamily: MARKER, fontSize: 66, color: "#1B3A9B", position: "relative" }}>
-                {it}
-                <div style={{ position: "absolute", left: 0, bottom: 6, height: 22, width: `${strike}%`, background: t.color, opacity: 0.35, zIndex: -1 }} />
-              </div>
-              <Sfx at={at} name="pop1" vol={0.45} />
-            </div>
-          );
-        })}
+        </Panel>
       </AbsoluteFill>
-      <Sfx at={0} name="swipe_page" vol={0.5} />
+      <Sfx at={0} name="swipe_page" vol={0.35} />
     </AbsoluteFill>
   );
 };
 
 // ───────────────── FUN FACT ─────────────────
-const Fact: React.FC<{ tip: number; text: string; emoji: string }> = ({ tip, text, emoji }) => {
+const Fact: React.FC<{ tip: number; text: string }> = ({ tip, text }) => {
   const t = TIPS[tip];
   const f = useCurrentFrame();
-  const chars = Math.floor(interpolate(f, [18, 18 + text.length * 1.1], [0, text.length], clamp));
+  const [bg, at0] = TIP_BG[tip];
+  const words = text.split(" ");
+  const shown = Math.floor(interpolate(f, [16, 16 + words.length * 3.2], [0, words.length], clamp));
   return (
     <AbsoluteFill>
-      <PopBg color="#1D1F3B" color2="#050510" />
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "row", gap: 70, padding: 120 }}>
-        <Slam at={0} rot={-8}>
-          <div style={{ fontSize: 360, lineHeight: 1, transform: `rotate(${Math.sin(f / 10) * 8}deg)` }}>{emoji}</div>
-        </Slam>
-        <div style={{ maxWidth: 1100 }}>
-          <Slam at={6} rot={-3}>
-            <div style={{ display: "inline-block", fontFamily: DISPLAY, fontSize: 90, color: "#111", background: t.color, padding: "16px 34px 4px", borderRadius: 18, border: "7px solid white" }}>🤓 FUN FACT</div>
-          </Slam>
-          <div style={{ fontFamily: BODY, fontWeight: 800, fontSize: 64, color: "white", marginTop: 40, lineHeight: 1.25 }}>
-            {text.slice(0, chars)}
-            <span style={{ opacity: Math.floor(f / 8) % 2 ? 1 : 0, color: t.color }}>▌</span>
+      <GlassBg src={bg} at={at0 + 4} tint="#2A2F6B" tint2={t.color} />
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+        <Panel style={{ width: 1440, padding: "60px 80px 70px", display: "flex", gap: 60, alignItems: "flex-start" }}>
+          <div style={{ width: 140, height: 140, borderRadius: 40, flexShrink: 0, background: `${t.color}30`, border: `1.5px solid ${t.color}99`, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 0 60px ${t.color}55` }}>
+            <Lightbulb size={72} color={t.color} strokeWidth={2} />
           </div>
-        </div>
+          <div>
+            <Kicker color={t.color} at={4}>Did you know?</Kicker>
+            <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 58, color: "white", marginTop: 30, lineHeight: 1.28, letterSpacing: -0.8 }}>
+              {words.map((w, i) => (
+                <span key={i} style={{ opacity: i < shown ? 1 : 0.14, transition: "none" }}>
+                  {w}{" "}
+                </span>
+              ))}
+            </div>
+          </div>
+        </Panel>
       </AbsoluteFill>
-      <Sfx at={0} name="sparkle" vol={0.4} />
-      <Sfx at={18} name="tick" vol={0.15} dur={Math.min(5, text.length * 1.1 / 30)} />
+      <Sfx at={0} name="sparkle" vol={0.3} />
     </AbsoluteFill>
   );
 };
@@ -263,17 +312,16 @@ const Fact: React.FC<{ tip: number; text: string; emoji: string }> = ({ tip, tex
 // ───────────────── QUIZ ─────────────────
 const QuizIntro: React.FC = () => (
   <AbsoluteFill>
-    <PopBg color="#FF3D7F" color2="#3A0018" />
+    <GlassBg src="out_a" at={3} tint="#FF5FA2" tint2="#FFB86B" />
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-      <Slam at={0} rot={-6}>
-        <Outline size={260} color="#FFD400" stroke={22}>POP QUIZ!</Outline>
-      </Slam>
-      <Slam at={18}>
-        <div style={{ fontFamily: MARKER, fontSize: 70, color: "white", marginTop: 20, textShadow: "0 6px 0 #000" }}>Were you paying attention? 👀</div>
-      </Slam>
+      <Kicker color="#FF8FB8">Final round</Kicker>
+      <Rise text="Pop Quiz" at={6} size={220} weight={900} stagger={5} style={{ marginTop: 20 }} />
+      <FadeUp at={22} style={{ marginTop: 10 }}>
+        <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: 50, color: "rgba(255,255,255,0.85)" }}>Were you paying attention?</div>
+      </FadeUp>
     </AbsoluteFill>
-    <Sfx at={0} name="boom" vol={0.6} />
-    <Sfx at={18} name="boing" vol={0.5} />
+    <Sfx at={0} name="whoosh3" vol={0.45} />
+    <Sfx at={6} name="boom" vol={0.35} />
   </AbsoluteFill>
 );
 
@@ -281,62 +329,74 @@ const Quiz: React.FC<{ q: string; a: string[]; ok: number; note?: string }> = ({
   const f = useCurrentFrame();
   const reveal = 150;
   const cd = Math.max(0, 3 - Math.floor((f - 60) / 30));
+  const prog = interpolate(f, [60, reveal], [0, 1], clamp);
   return (
     <AbsoluteFill>
-      <PopBg color="#00A6D6" color2="#001A2A" />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 90 }}>
-        <Slam at={0} rot={-1}>
-          <div style={{ fontFamily: DISPLAY, fontSize: 86, color: "#111", background: "white", padding: "26px 50px 12px", borderRadius: 26, border: "8px solid #111", maxWidth: 1600, textAlign: "center", boxShadow: "0 16px 0 rgba(0,0,0,0.35)" }}>
-            {q}
-          </div>
-        </Slam>
-        <div style={{ display: "flex", gap: 40, marginTop: 90 }}>
+      <GlassBg tint="#3D6BFF" tint2="#B45CFF" />
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 110 }}>
+        <Kicker color="#7CC4FF">Question</Kicker>
+        <Rise text={q} at={4} size={78} stagger={2} style={{ maxWidth: 1600, textAlign: "center", marginTop: 26 }} />
+        <div style={{ display: "flex", gap: 36, marginTop: 80 }}>
           {a.map((x, i) => {
-            const at = 12 + i * 8;
-            const s = spring({ frame: f - at, fps: 30, config: { damping: 12 } });
+            const at = 14 + i * 6;
+            const s = spring({ frame: f - at, fps: 30, config: { damping: 20, stiffness: 120 } });
             const shown = f >= reveal;
             const good = i === ok;
-            const bg = shown ? (good ? "#24C35A" : "#555") : ["#FF3D7F", "#FFD400", "#7B61FF"][i];
-            const sc = shown && good ? 1 + 0.08 * spring({ frame: f - reveal, fps: 30, config: { damping: 6 } }) : 1;
+            const pop = shown && good ? spring({ frame: f - reveal, fps: 30, config: { damping: 10 } }) : 0;
             return (
               <div
                 key={i}
                 style={{
-                  width: 500,
-                  minHeight: 230,
-                  background: bg,
-                  borderRadius: 26,
-                  border: "8px solid #111",
-                  padding: 26,
-                  transform: `translateY(${(1 - s) * 500}px) scale(${sc})`,
-                  opacity: shown && !good ? 0.5 : 1,
-                  boxShadow: "0 14px 0 rgba(0,0,0,0.35)",
+                  ...glass(1),
+                  width: 490,
+                  minHeight: 220,
+                  padding: "30px 34px",
+                  background: shown && good ? "linear-gradient(135deg, rgba(140,245,176,0.55), rgba(140,245,176,0.18))" : glass(1).background,
+                  border: shown && good ? "2px solid rgba(140,245,176,0.95)" : glass(1).border,
+                  transform: `translateY(${(1 - s) * 120}px) scale(${1 + 0.05 * pop})`,
+                  opacity: s * (shown && !good ? 0.4 : 1),
+                  filter: `blur(${(1 - s) * 10}px)`,
                 }}
               >
-                <div style={{ fontFamily: DISPLAY, fontSize: 80, color: "#111" }}>{"ABC"[i]}</div>
-                <div style={{ fontFamily: BODY, fontWeight: 900, fontSize: 48, color: "#111" }}>
-                  {x} {shown && good ? "✅" : ""}
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <div style={{ width: 64, height: 64, borderRadius: 20, background: "rgba(255,255,255,0.16)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 800, fontSize: 38, color: "white" }}>{"ABC"[i]}</div>
+                  {shown && good ? (
+                    <div style={{ width: 58, height: 58, borderRadius: 29, background: "#8CF5B0", display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${pop})` }}>
+                      <Check size={34} color="#0b0d17" strokeWidth={3.4} />
+                    </div>
+                  ) : null}
                 </div>
+                <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 44, color: "white", marginTop: 22, letterSpacing: -0.6, lineHeight: 1.15 }}>{x}</div>
               </div>
             );
           })}
         </div>
-        {f >= 60 && f < reveal ? (
-          <div style={{ marginTop: 50, fontFamily: DISPLAY, fontSize: 120, color: "white", WebkitTextStroke: "10px #111", paintOrder: "stroke fill" }}>{cd > 0 ? cd : "⏰"}</div>
-        ) : null}
-        {f >= reveal && note ? (
-          <div style={{ marginTop: 50, fontFamily: MARKER, fontSize: 64, color: "white", textShadow: "0 6px 0 #000" }}>{note}</div>
-        ) : null}
+        <div style={{ height: 110, marginTop: 50, display: "flex", alignItems: "center" }}>
+          {f >= 60 && f < reveal ? (
+            <div style={{ display: "flex", alignItems: "center", gap: 30 }}>
+              <div style={{ ...glass(0.9), width: 96, height: 96, borderRadius: 48, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 800, fontSize: 52, color: "white" }}>{cd || 0}</div>
+              <div style={{ width: 600, height: 10, borderRadius: 5, background: "rgba(255,255,255,0.18)", overflow: "hidden" }}>
+                <div style={{ width: `${prog * 100}%`, height: "100%", background: "linear-gradient(90deg,#7CC4FF,#FF8FB8)" }} />
+              </div>
+            </div>
+          ) : null}
+          {f >= reveal && note ? (
+            <FadeUp at={reveal + 4}>
+              <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 48, color: "rgba(255,255,255,0.92)" }}>{note}</div>
+            </FadeUp>
+          ) : null}
+        </div>
       </AbsoluteFill>
-      <Sfx at={0} name="pop2" vol={0.5} />
-      <Sfx at={60} name="tick" vol={0.4} dur={3} />
-      <Sfx at={reveal} name="ding" vol={0.6} />
+      <Sfx at={0} name="whoosh1" vol={0.35} />
+      <Sfx at={60} name="tick" vol={0.3} dur={3} />
+      <Sfx at={reveal} name="ding" vol={0.5} />
     </AbsoluteFill>
   );
 };
 
 // ───────────────── BOX BREATHING ─────────────────
-const PHASES = ["INHALE", "HOLD", "EXHALE", "HOLD"];
+const PHASES = ["Inhale", "Hold", "Exhale", "Hold"];
+const HINTS = ["Breathe in through your nose", "Keep it in", "Slowly let it go", "Relax"];
 const Breathing: React.FC<{ bg: string; bgAt: number }> = ({ bg, bgAt }) => {
   const f = useCurrentFrame();
   const intro = 60;
@@ -344,8 +404,7 @@ const Breathing: React.FC<{ bg: string; bgAt: number }> = ({ bg, bgAt }) => {
   const ph = Math.min(3, Math.floor(t / 4));
   const within = t - ph * 4;
   const count = f < intro ? 0 : Math.min(4, Math.floor(within) + 1);
-  const side = 520;
-  // dot position around square (clockwise from bottom-left going up)
+  const side = 500;
   const prog = Math.min(1, within / 4);
   const pts = [
     [0, side, 0, 0],
@@ -355,135 +414,132 @@ const Breathing: React.FC<{ bg: string; bgAt: number }> = ({ bg, bgAt }) => {
   ][ph];
   const dx = pts[0] + (pts[2] - pts[0]) * prog;
   const dy = pts[1] + (pts[3] - pts[1]) * prog;
-  const circle = ph === 0 ? 0.5 + 0.5 * prog : ph === 1 ? 1 : ph === 2 ? 1 - 0.5 * prog : 0.5;
-  const colors = ["#7CFF4F", "#00C2FF", "#FF7A00", "#B78CFF"];
+  const circle = ph === 0 ? 0.45 + 0.55 * prog : ph === 1 ? 1 : ph === 2 ? 1 - 0.55 * prog : 0.45;
+  const colors = ["#8CF5B0", "#7CC4FF", "#FFB86B", "#C9A8FF"];
+  const c = colors[ph];
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ filter: "blur(22px) brightness(0.55)", transform: "scale(1.1)" }}>
-        <Still src={bg} at={bgAt} style={{ width: "100%", height: "100%" }} />
-      </AbsoluteFill>
+      <GlassBg src={bg} at={bgAt} tint={c} tint2="#4B5BFF" />
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
         {f < intro ? (
-          <Slam at={0}>
-            <Outline size={130} color="#7CFF4F">LET'S BREATHE TOGETHER 🌬️</Outline>
-            <div style={{ fontFamily: MARKER, fontSize: 60, color: "white", textAlign: "center", marginTop: 20 }}>Box breathing · one quick round</div>
-          </Slam>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <FadeUp>
+              <div style={{ ...glass(1), width: 130, height: 130, borderRadius: 40, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Wind size={68} color="#8CF5B0" strokeWidth={2} />
+              </div>
+            </FadeUp>
+            <Rise text="Let's breathe together" at={6} size={120} stagger={3} style={{ marginTop: 34 }} />
+            <FadeUp at={20} style={{ marginTop: 16 }}>
+              <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: 46, color: "rgba(255,255,255,0.8)" }}>Box breathing · one quick round</div>
+            </FadeUp>
+          </div>
         ) : (
-          <div style={{ display: "flex", alignItems: "center", gap: 120 }}>
-            <div style={{ position: "relative", width: side, height: side, border: "14px solid rgba(255,255,255,0.85)", borderRadius: 30 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 130 }}>
+            <div style={{ ...glass(0.9), position: "relative", width: side, height: side, borderRadius: 44 }}>
               <div
                 style={{
                   position: "absolute",
-                  left: side / 2 - 14,
-                  top: side / 2 - 14,
+                  left: side / 2 - 200,
+                  top: side / 2 - 200,
                   width: 400,
                   height: 400,
-                  marginLeft: -186,
-                  marginTop: -186,
                   borderRadius: 200,
-                  background: `radial-gradient(circle, ${colors[ph]}cc, ${colors[ph]}22)`,
+                  background: `radial-gradient(circle, ${c}bb 0%, ${c}33 55%, transparent 72%)`,
                   transform: `scale(${circle})`,
                 }}
               />
-              <div
-                style={{
-                  position: "absolute",
-                  left: dx - 39,
-                  top: dy - 39,
-                  width: 64,
-                  height: 64,
-                  borderRadius: 32,
-                  background: "white",
-                  boxShadow: `0 0 40px ${colors[ph]}`,
-                }}
-              />
+              <div style={{ position: "absolute", left: dx - 24, top: dy - 24, width: 48, height: 48, borderRadius: 24, background: "white", boxShadow: `0 0 36px ${c}, 0 0 10px white` }} />
             </div>
-            <div style={{ width: 700 }}>
-              <Outline size={170} color={colors[ph]}>{PHASES[ph]}</Outline>
-              <div style={{ fontFamily: DISPLAY, fontSize: 220, color: "white", lineHeight: 1 }}>{count}</div>
-              <div style={{ fontFamily: BODY, fontWeight: 800, fontSize: 44, color: "white", opacity: 0.9 }}>{["breathe in through your nose", "keep it in…", "slowly let it go", "relax…"][ph]}</div>
+            <div style={{ width: 640 }}>
+              <Kicker color={c}>Step {ph + 1} of 4</Kicker>
+              <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 150, color: "white", letterSpacing: -5, lineHeight: 1.05, marginTop: 20 }}>{PHASES[ph]}</div>
+              <div style={{ fontFamily: FONT, fontWeight: 300, fontSize: 200, color: c, lineHeight: 1 }}>{count}</div>
+              <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: 44, color: "rgba(255,255,255,0.85)", marginTop: 10 }}>{HINTS[ph]}</div>
             </div>
           </div>
         )}
       </AbsoluteFill>
-      <Sfx at={0} name="sparkle" vol={0.35} />
+      <Sfx at={0} name="sparkle" vol={0.3} />
       {[0, 1, 2, 3].map((i) => (
-        <Sfx key={i} at={intro + i * 120} name="ding" vol={0.25} />
+        <Sfx key={i} at={intro + i * 120} name="ding" vol={0.2} />
       ))}
-      <Sfx at={intro} name="breath" vol={0.35} dur={16} />
+      <Sfx at={intro} name="breath" vol={0.3} dur={16} />
     </AbsoluteFill>
   );
 };
 
 // ───────────────── END / BLOOPERS / CREDITS ─────────────────
-const End: React.FC = () => {
-  const f = useCurrentFrame();
+const End: React.FC = () => (
+  <AbsoluteFill>
+    <GlassBg src="out_five" at={2} tint="#4F6BFF" tint2="#FF5FA2" />
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+      <Panel style={{ padding: "64px 110px 70px", display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <Kicker color="#8CF5B0">That's a wrap</Kicker>
+        <Rise text="Alex's Declassified" at={8} size={110} stagger={3} style={{ marginTop: 28 }} />
+        <Rise text="University Survival Guide · Health" at={18} size={58} weight={600} color="rgba(255,255,255,0.85)" stagger={2} style={{ marginTop: 8 }} />
+        <FadeUp at={40} style={{ marginTop: 44 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, fontFamily: FONT, fontWeight: 700, fontSize: 52 }}>
+            <Sparkles size={44} color="#FFB86B" />
+            <span style={{ background: "linear-gradient(90deg,#FFB86B,#FF8FB8)", WebkitBackgroundClip: "text", color: "transparent" }}>Thanks for watching. Stay healthy!</span>
+          </div>
+        </FadeUp>
+      </Panel>
+    </AbsoluteFill>
+    <Sfx at={0} name="whoosh3" vol={0.4} />
+    <Sfx at={40} name="sparkle" vol={0.35} />
+  </AbsoluteFill>
+);
+
+const Bloopers: React.FC = () => {
+  const s = useS(0, 14);
   return (
     <AbsoluteFill>
-      <PopBg color="#2B2D9B" color2="#0B0B2A" />
+      <GlassBg src="bl_1" at={1} tint="#FF5FA2" tint2="#FFB86B" />
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-        <Slam at={0} rot={-3}>
-          <div style={{ fontFamily: MARKER, fontSize: 90, color: "#FFD400" }}>Alex's</div>
-        </Slam>
-        <Slam at={6}>
-          <Outline size={160} color="#FF3D7F" stroke={16}>DECLASSIFIED</Outline>
-        </Slam>
-        <Slam at={12}>
-          <div style={{ fontFamily: DISPLAY, fontSize: 72, color: "#111", background: "#FFD400", padding: "16px 36px 4px", borderRadius: 16, border: "7px solid #111", marginTop: 14 }}>
-            UNIVERSITY SURVIVAL GUIDE — HEALTH
-          </div>
-        </Slam>
-        <div style={{ marginTop: 60, fontFamily: BODY, fontWeight: 900, fontSize: 64, color: "white", opacity: interpolate(f, [40, 55], [0, 1], clamp) }}>
-          Thanks for watching! Stay healthy 💪
+        <div style={{ ...glass(1), width: 140, height: 140, borderRadius: 42, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${s}) rotate(${(1 - s) * 25}deg)`, opacity: s }}>
+          <Clapperboard size={74} color="#FF8FB8" strokeWidth={2} />
         </div>
+        <Rise text="Bloopers" at={6} size={200} weight={900} stagger={4} style={{ marginTop: 26 }} />
+        <FadeUp at={18}>
+          <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: 46, color: "rgba(255,255,255,0.8)" }}>It took a few takes.</div>
+        </FadeUp>
       </AbsoluteFill>
-      <Sfx at={0} name="boom" vol={0.5} />
-      <Sfx at={12} name="pop2" vol={0.5} />
-      <Sfx at={40} name="sparkle" vol={0.4} />
+      <Sfx at={0} name="scratch" vol={0.45} />
+      <Sfx at={4} name="crowd_laugh" vol={0.35} dur={2.5} />
     </AbsoluteFill>
   );
 };
 
-const Bloopers: React.FC = () => (
-  <AbsoluteFill>
-    <PopBg color="#FF3D7F" color2="#200010" />
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-      <Stamp at={0} size={200} rot={-6} color="#FFD400" style={{ background: "#111" }}>
-        BLOOPERS 🎬
-      </Stamp>
-    </AbsoluteFill>
-    <Sfx at={0} name="scratch" vol={0.55} />
-    <Sfx at={4} name="crowd_laugh" vol={0.4} dur={2.5} />
-  </AbsoluteFill>
-);
-
 const CREDITS: [string, string][] = [
-  ["STARRING", ""],
-  ["Alex", "the guide"],
+  ["Starring", ""],
+  ["Alex", "The guide"],
   ["Alan", "Mr. Practical"],
-  ["Gael", "the professional napper"],
-  ["FEATURING (EXTRAS)", ""],
-  ["Nicole", "brutally honest"],
-  ["Mafer", "hydration queen"],
-  ["Fer", "stressed beyond repair"],
-  ["MUSIC & SOUND EFFECTS", ""],
-  ["Epidemic Sound", "licensed"],
-  ["ENGLISH FINAL PROJECT", ""],
-  ["Ned's Declassified University Survival Guide", "2026"],
+  ["Gael", "The professional napper"],
+  ["Featuring", ""],
+  ["Nicole", "Brutally honest"],
+  ["Mafer", "Hydration queen"],
+  ["Fer", "Stressed beyond repair"],
+  ["Music & sound", ""],
+  ["Epidemic Sound", "Licensed"],
+  ["English Final Project", ""],
+  ["Alex's Declassified University Survival Guide", "2026"],
 ];
 const Credits: React.FC = () => {
   const f = useCurrentFrame();
-  const y = interpolate(f, [0, 270], [1080, -1150]);
+  const y = interpolate(f, [0, 270], [1080, -1250]);
   return (
     <AbsoluteFill>
-      <PopBg color="#151530" color2="#000" rays={false} />
+      <GlassBg tint="#2E3BFF" tint2="#B45CFF" />
       <AbsoluteFill style={{ alignItems: "center", transform: `translateY(${y}px)` }}>
         {CREDITS.map(([a, b], i) =>
           b === "" ? (
-            <div key={i} style={{ fontFamily: DISPLAY, fontSize: 64, color: "#FFD400", marginTop: i ? 70 : 0 }}>{a}</div>
+            <div key={i} style={{ fontFamily: FONT, fontWeight: 600, fontSize: 30, letterSpacing: 6, textTransform: "uppercase", color: "rgba(255,255,255,0.55)", marginTop: i ? 90 : 0 }}>
+              {a}
+            </div>
           ) : (
-            <div key={i} style={{ fontFamily: BODY, fontWeight: 900, fontSize: 56, color: "white", marginTop: 12 }}>
-              {a} <span style={{ fontFamily: MARKER, fontWeight: 400, color: "#9CC3F0", fontSize: 44 }}>— {b}</span>
+            <div key={i} style={{ textAlign: "center", marginTop: 22 }}>
+              <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 60, color: "white", letterSpacing: -1.2 }}>{a}</div>
+              <div style={{ fontFamily: FONT, fontWeight: 400, fontSize: 32, color: "rgba(255,255,255,0.65)", marginTop: 2 }}>{b}</div>
             </div>
           ),
         )}
@@ -501,7 +557,7 @@ export const CardView: React.FC<{ it: CardItem; len: number; outT: Trans }> = ({
     case "toc": body = <Toc />; break;
     case "tip": body = <Tip tip={d.tip} />; break;
     case "recap": body = <Recap tip={d.tip} items={d.items} />; break;
-    case "fact": body = <Fact tip={d.tip} text={d.text} emoji={d.emoji} />; break;
+    case "fact": body = <Fact tip={d.tip} text={d.text} />; break;
     case "quizIntro": body = <QuizIntro />; break;
     case "quiz": body = <Quiz q={d.q} a={d.a} ok={d.ok} note={d.note} />; break;
     case "breathing": body = <Breathing bg={it.bg ?? "t3_gael"} bgAt={it.bgAt ?? 0} />; break;
