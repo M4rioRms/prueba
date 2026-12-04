@@ -74,8 +74,8 @@ export const MAIN = ["#FFD400", "#FF3D7F", "#00C2FF", "#7CFF4F", "#FF7A00"];
 export const TIPS = [
   { n: 1, title: "DON'T SURVIVE ON CAFFEINE ALONE", sub: "Sleep & Energy", emoji: "😴", color: "#00C2FF" },
   { n: 2, title: "SURVIVING CAMPUS FOOD", sub: "Nutrition & Hydration", emoji: "🥗", color: "#7CFF4F" },
-  { n: 3, title: "MENTAL HEALTH & STRESS", sub: "Keep your head from exploding", emoji: "🧠", color: "#FF3D7F" },
-  { n: 4, title: "MOVEMENT & NOT CATCHING EVERY GERM", sub: "Move it & wash it", emoji: "🧼", color: "#FF7A00" },
+  { n: 3, title: "MENTAL HEALTH & STRESS", sub: "Keep Your Head from Exploding", emoji: "🧠", color: "#FF3D7F" },
+  { n: 4, title: "MOVEMENT & NOT CATCHING EVERY GERM", sub: "Move It & Wash It", emoji: "🧼", color: "#FF7A00" },
 ];
 
 const c = (o: Omit<ClipItem, "kind">): ClipItem => ({ kind: "clip", ...o });
@@ -165,7 +165,7 @@ export const ITEMS: Item[] = [
     sfx: [{ t: 0.2, name: "tick", vol: 0.35, dur: 2.6 }, { t: 2.95, name: "bonk", vol: 0.6 }],
     stickers: [
       { t: 0.5, text: "🐢 SLOW MOTION MODE", x: 72, y: 18, rot: 4, color: "#00C2FF", dur: 2.4 },
-      { t: 4.2, text: "ONLY 2H OF SLEEP 😵", x: 74, y: 30, rot: -5, color: "#FF7A00", sfx: "pop1" },
+      { t: 4.2, text: "ONLY 2 HRS OF SLEEP 😵", x: 74, y: 30, rot: -5, color: "#FF7A00", sfx: "pop1" },
       { t: 6.0, text: "NAME.EXE NOT FOUND", x: 26, y: 24, rot: 4, color: "#FF3D3D", sfx: "buzzer" },
     ],
     zooms: [{ t: 3.6, to: 7.6, s: 1.3, ox: 45, oy: 30 }],
@@ -187,7 +187,7 @@ export const ITEMS: Item[] = [
         { t: 1.6, text: "⏰ Wind-down alarm" },
         { t: 4.6, text: "📵 Phone away 30 min before bed" },
         { t: 8.6, text: "😴 7–8 hours of sleep" },
-        { t: 13.6, text: "☕ No coffee after the afternoon" },
+        { t: 13.6, text: "☕ Stop coffee by mid-afternoon" },
       ],
     },
     zooms: [{ t: 0, to: 18.4, s: 1.08, ox: 50, oy: 40 }],
@@ -346,7 +346,7 @@ export const ITEMS: Item[] = [
     sfx: [{ t: 4.4, name: "crowd_aww", vol: 0.3, dur: 2.0 }, { t: 2.4, name: "sparkle", vol: 0.4 }],
     stickers: [{ t: 3.2, text: "✨ ZEN MODE: ON", x: 74, y: 22, rot: -5, color: "#7CFF4F" }],
   }),
-  k({ type: "fact", dur: 7, trans: "slide", section: 3, data: { tip: 2, text: "Slow, controlled breathing tells your body it's safe — helping calm your stress response.", emoji: "🌬️" } }),
+  k({ type: "fact", dur: 7, trans: "slide", section: 3, data: { tip: 2, text: "Slow, controlled breathing tells your body it's safe, which helps calm your stress response.", emoji: "🌬️" } }),
   k({ type: "recap", dur: 7, trans: "glitch", section: 3, data: { tip: 2, items: ["🧩 Break big tasks into small steps", "⏸️ Take 5-minute resets", "🗣️ Talk to someone you trust", "📦 Box breathing: 4-4-4-4"] } }),
 
   // ───────────────────────── TIP 4 ─────────────────────────
@@ -399,7 +399,7 @@ export const ITEMS: Item[] = [
     ],
     zooms: [{ t: 12.4, to: 19.8, s: 1.15, ox: 50, oy: 35 }],
   }),
-  k({ type: "fact", dur: 7, trans: "slide", section: 4, data: { tip: 3, text: "Wash your hands for about 20 seconds — that's singing \"Happy Birthday\" twice!", emoji: "🎂" } }),
+  k({ type: "fact", dur: 7, trans: "slide", section: 4, data: { tip: 3, text: "Wash your hands for at least 20 seconds — that's singing \"Happy Birthday\" twice!", emoji: "🎂" } }),
   k({ type: "recap", dur: 7, trans: "glitch", section: 4, data: { tip: 3, items: ["🧍 Stand up between classes", "🙆 Stretch shoulders & back", "🚶 Walk outside", "🧼 Wash hands / use sanitizer"] } }),
 
   // ───────────────────────── QUIZ + OUTRO ─────────────────────────
@@ -412,9 +412,9 @@ export const ITEMS: Item[] = [
     lines: [
       ["Sleep well,", 0.66, 1.67],
       ["eat balanced meals,", 2.58, 4.71],
-      ["drink water—", 5.05, 5.93],
-      ["Manage your stress before it manages you—", 7.0, 10.06],
-      ["—and move your body!", 12.79, 13.7],
+      ["drink water,", 5.05, 5.93],
+      ["manage your stress before it manages you,", 7.0, 10.06],
+      ["and move your body!", 12.79, 13.7],
       ["Take care…", 14.33, 15.66],
     ],
     stickers: [

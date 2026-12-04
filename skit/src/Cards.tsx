@@ -468,7 +468,7 @@ const CREDITS: [string, string][] = [
   ["MUSIC & SOUND EFFECTS", ""],
   ["Epidemic Sound", "licensed"],
   ["ENGLISH FINAL PROJECT", ""],
-  ["Ned's Declassified University Survival Guidance", "2026"],
+  ["Ned's Declassified University Survival Guide", "2026"],
 ];
 const Credits: React.FC = () => {
   const f = useCurrentFrame();
