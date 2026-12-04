@@ -45,7 +45,7 @@ const Title: React.FC = () => (
     <Sfx at={0} name="music_intro" vol={0.75} />
     <Sfx at={2} name="pop2" vol={0.4} />
     <Sfx at={8} name="whoosh3" vol={0.4} />
-    <Sfx at={34} name="boom" vol={0.45} />
+    <Sfx at={34} name="boom_soft" vol={0.45} />
     <Sfx at={138} name="riser" vol={0.4} />
   </AbsoluteFill>
 );
@@ -127,8 +127,8 @@ const Tip: React.FC<{ tip: number }> = ({ tip }) => {
           <div style={{ ...outline(84) }}>{titleCase(t.title)}</div>
         </Pop>
       </Center>
-      <Sfx at={0} name="boom" vol={0.4} />
-      <Sfx at={10} name="whoosh2" vol={0.35} />
+      <Sfx at={0} name="ding_soft" vol={0.3} />
+      <Sfx at={10} name="whoosh2_short" vol={0.25} />
     </AbsoluteFill>
   );
 };
@@ -171,7 +171,7 @@ const Fact: React.FC<{ tip: number; text: string }> = ({ tip, text }) => {
           <div style={{ ...outline(62), lineHeight: 1.25 }}>{text}</div>
         </Pop>
       </Center>
-      <Sfx at={0} name="ding" vol={0.3} />
+      <Sfx at={0} name="ding_soft" vol={0.3} />
     </AbsoluteFill>
   );
 };
@@ -188,7 +188,7 @@ const QuizIntro: React.FC = () => (
         <div style={{ ...outline(60) }}>were you paying attention?</div>
       </Pop>
     </Center>
-    <Sfx at={0} name="boom" vol={0.45} />
+    <Sfx at={0} name="boom_soft" vol={0.45} />
     <Sfx at={14} name="boing" vol={0.35} />
   </AbsoluteFill>
 );
@@ -233,7 +233,7 @@ const Quiz: React.FC<{ q: string; a: string[]; ok: number; note?: string }> = ({
       </AbsoluteFill>
       <Sfx at={0} name="whoosh1" vol={0.35} />
       <Sfx at={60} name="tick" vol={0.3} dur={3} />
-      <Sfx at={reveal} name="ding" vol={0.5} />
+      <Sfx at={reveal} name="ding_soft" vol={0.5} />
     </AbsoluteFill>
   );
 };
@@ -281,7 +281,7 @@ const Breathing: React.FC<{ bg: string; bgAt: number }> = ({ bg, bgAt }) => {
         </Center>
       )}
       {[0, 1, 2, 3].map((i) => (
-        <Sfx key={i} at={intro + i * 120} name="ding" vol={0.2} />
+        <Sfx key={i} at={intro + i * 120} name="ding_soft" vol={0.2} />
       ))}
       <Sfx at={intro} name="breath" vol={0.3} dur={16} />
     </AbsoluteFill>
@@ -317,11 +317,11 @@ const Bloopers: React.FC = () => (
   </AbsoluteFill>
 );
 
-const CREDITS: string[] = ["Starring", "Alex", "Alan", "Gael", "Extras", "Nicole", "Mafer", "Fer", "Music & sounds", "Epidemic Sound", "English Final Project", "2026"];
-const HEAD = new Set(["Starring", "Extras", "Music & sounds", "English Final Project"]);
+const CREDITS: string[] = ["Edited by", "Mario", "Starring", "Alex", "Alan", "Gael", "Extras", "Nicole", "Mafer", "Fer", "Music & sounds", "Epidemic Sound", "English Final Project", "2026"];
+const HEAD = new Set(["Edited by", "Starring", "Extras", "Music & sounds", "English Final Project"]);
 const Credits: React.FC = () => {
   const f = useCurrentFrame();
-  const y = interpolate(f, [0, 270], [1080, -1100]);
+  const y = interpolate(f, [0, 270], [1080, -1300]);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <AbsoluteFill style={{ alignItems: "center", transform: `translateY(${y}px)` }}>
